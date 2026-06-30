@@ -1,0 +1,2087 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Club Noir — Conteúdo Premium</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#080808; --bg2:#0d0d0d; --bg3:#111111;
+      --card:#0c0c0c; --card2:#181818; --card3:#1e1e1e;
+      --red:#c01a33; --red-h:#991227; --red-glow:rgba(192,26,51,.14);
+      --text:#f0f0f0; --text2:#888; --text3:#444;
+      --border:#1c1c1c; --border2:#262626;
+      --green:#22c55e; --yellow:#eab308; --blue:#3b82f6;
+      --radius:8px; --radius-lg:14px;
+      --ease:all .18s ease;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased}
+    ::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg)}
+    ::-webkit-scrollbar-thumb{background:#2a2a2a;border-radius:3px}::-webkit-scrollbar-thumb:hover{background:var(--red)}
+    h1,h2,h3,h4{line-height:1.3;font-weight:700}
+    h1{font-size:clamp(2rem,5vw,3.4rem)} h2{font-size:clamp(1.45rem,3vw,2.1rem)} h3{font-size:1.2rem}
+    a{color:inherit;text-decoration:none} button{cursor:pointer;font-family:inherit} input,select,textarea{font-family:inherit}
+
+    /* === UTILS === */
+    .hidden{display:none!important}
+    .text-red{color:var(--red)}.text-muted{color:var(--text2)}.text-center{text-align:center}
+    .mt-1{margin-top:8px}.mt-2{margin-top:16px}.mt-3{margin-top:24px}.mt-4{margin-top:36px}
+    .mb-1{margin-bottom:8px}.mb-2{margin-bottom:16px}.mb-3{margin-bottom:24px}
+    .gap-1{gap:8px}.gap-2{gap:14px}.flex{display:flex}.flex-col{flex-direction:column}.items-center{align-items:center}
+
+    /* === BUTTONS === */
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 22px;border:none;border-radius:var(--radius);font-size:14px;font-weight:600;letter-spacing:.01em;transition:var(--ease);white-space:nowrap}
+    .btn-primary{background:var(--red);color:#fff}
+    .btn-primary:hover{background:var(--red-h);transform:translateY(-1px);box-shadow:0 4px 22px rgba(192,26,51,.3)}
+    .btn-secondary{background:transparent;color:var(--text);border:1px solid var(--border2)}
+    .btn-secondary:hover{background:var(--card2);border-color:#333}
+    .btn-ghost{background:transparent;color:var(--text2);border:none}
+    .btn-ghost:hover{color:var(--text)}
+    .btn-danger{background:rgba(239,68,68,.1);color:#ef4444;border:1px solid rgba(239,68,68,.2)}
+    .btn-danger:hover{background:rgba(239,68,68,.2)}
+    .btn-success{background:rgba(34,197,94,.1);color:#22c55e;border:1px solid rgba(34,197,94,.2)}
+    .btn-success:hover{background:rgba(34,197,94,.2)}
+    .btn-warn{background:rgba(234,179,8,.1);color:var(--yellow);border:1px solid rgba(234,179,8,.2)}
+    .btn-warn:hover{background:rgba(234,179,8,.2)}
+    .btn-sm{padding:6px 13px;font-size:12.5px}
+    .btn-xs{padding:4px 9px;font-size:11.5px}
+    .btn-lg{padding:14px 32px;font-size:16px}
+    .btn-block{width:100%}
+    .btn:disabled{opacity:.45;cursor:not-allowed;transform:none!important;box-shadow:none!important}
+
+    /* === FORMS === */
+    .form-group{display:flex;flex-direction:column;gap:6px}
+    .form-label{font-size:13px;font-weight:500;color:var(--text2)}
+    .form-control{background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius);color:var(--text);padding:10px 14px;font-size:14px;transition:var(--ease);width:100%;outline:none}
+    .form-control:focus{border-color:var(--red);box-shadow:0 0 0 3px var(--red-glow)}
+    .form-control::placeholder{color:var(--text3)}
+    select.form-control{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:36px}
+    textarea.form-control{resize:vertical;min-height:90px}
+    .checkbox-wrap{display:flex;align-items:flex-start;gap:10px}
+    .checkbox-wrap input[type="checkbox"]{width:17px;height:17px;min-width:17px;accent-color:var(--red);cursor:pointer;margin-top:2px}
+    .checkbox-wrap label{font-size:13px;color:var(--text2);cursor:pointer;line-height:1.5}
+    .form-error{background:rgba(239,68,68,.09);border:1px solid rgba(239,68,68,.22);border-radius:var(--radius);padding:10px 14px;color:#f87171;font-size:13px}
+    .form-success{background:rgba(34,197,94,.09);border:1px solid rgba(34,197,94,.22);border-radius:var(--radius);padding:10px 14px;color:#86efac;font-size:13px}
+    .modal-form{display:flex;flex-direction:column;gap:15px}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+    /* === BADGES === */
+    .badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+    .badge-basico{background:rgba(59,130,246,.14);color:#93c5fd}
+    .badge-medio{background:rgba(168,85,247,.14);color:#d8b4fe}
+    .badge-pro{background:rgba(192,26,51,.16);color:#fca5a5}
+    .badge-admin{background:rgba(234,179,8,.14);color:#fde047}
+    .badge-ativo{background:rgba(34,197,94,.14);color:#86efac}
+    .badge-expirado{background:rgba(239,68,68,.14);color:#fca5a5}
+    .badge-suspenso{background:rgba(234,179,8,.14);color:#fde047}
+    .type-badge{display:inline-block;padding:2px 7px;border-radius:4px;font-size:11px;font-weight:600}
+    .type-video{background:rgba(59,130,246,.12);color:#93c5fd}
+    .type-foto{background:rgba(168,85,247,.12);color:#d8b4fe}
+    .type-texto{background:rgba(34,197,94,.12);color:#86efac}
+
+    /* === LANG === */
+    .lang-sel{display:flex;align-items:center;gap:4px;margin-right:4px}
+    .lang-btn{background:none;border:none;font-size:12px;font-weight:600;color:var(--text2);padding:4px 7px;border-radius:5px;cursor:pointer;transition:var(--ease);letter-spacing:.04em}
+    .lang-btn.active{color:var(--text);background:var(--card2)} .lang-btn:hover{color:var(--text)}
+
+    /* === NAV === */
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(8,8,8,.93);backdrop-filter:blur(18px);border-bottom:1px solid var(--border);height:62px;display:flex;align-items:center;padding:0 24px}
+    .nav-inner{max-width:1200px;width:100%;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+    .nav-brand{font-size:19px;font-weight:800;letter-spacing:-.04em;cursor:pointer;user-select:none}
+    .nav-brand .dot{color:var(--red)}
+    .nav-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .nav-user{font-size:13px;color:var(--text2)}
+
+    /* === APP === */
+    #app{padding-top:62px;min-height:100vh}
+
+    /* === HOME === */
+    #view-home{padding-bottom:80px}
+    .hero{padding:96px 24px 80px;text-align:center;background:radial-gradient(ellipse 65% 45% at 50% 0%,rgba(192,26,51,.09) 0%,transparent 70%)}
+    .hero-eyebrow{display:inline-block;padding:5px 16px;border:1px solid rgba(192,26,51,.28);border-radius:100px;font-size:11px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.14em;margin-bottom:26px}
+    .hero h1{max-width:680px;margin:0 auto 18px}
+    .hero h1 em{font-style:normal;color:var(--red)}
+    .hero-sub{max-width:480px;margin:0 auto 42px;color:var(--text2);font-size:17px}
+    .hero-ctas{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+    .plans-pay-note{background:rgba(192,26,51,.08);border:1px solid rgba(192,26,51,.25);border-radius:var(--radius);padding:12px 16px;font-size:13px;color:var(--text);margin-top:16px;text-align:center;line-height:1.5}
+    .plans-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+    .plan-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:34px 26px;position:relative;transition:var(--ease)}
+    .plan-card:hover{border-color:var(--border2);transform:translateY(-3px)}
+    .plan-card.featured{border-color:var(--red);box-shadow:0 0 0 1px var(--red),0 20px 60px rgba(192,26,51,.1)}
+    .plan-tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;font-size:10px;font-weight:700;padding:4px 14px;border-radius:100px;text-transform:uppercase;letter-spacing:.08em}
+    .plan-name{font-size:12px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px}
+    .plan-price{font-size:40px;font-weight:800;letter-spacing:-.04em;line-height:1;margin-bottom:5px}
+    .plan-price span{font-size:17px;font-weight:400;color:var(--text2)}
+    .plan-period{font-size:12px;color:var(--text3);margin-bottom:26px}
+    .plan-features{list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:30px}
+    .plan-features li{display:flex;align-items:flex-start;gap:9px;font-size:13.5px;color:var(--text2)}
+    .plan-features li::before{content:'✓';color:var(--green);font-weight:700;font-size:12px;flex-shrink:0;margin-top:2px}
+
+    /* === SUBSCRIPTION WARNING === */
+    .sub-warning-bar{padding:10px 20px;border-radius:var(--radius);margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13.5px;font-weight:500}
+    .sub-warning-red{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.25);color:#fca5a5}
+    .sub-warning-yellow{background:rgba(234,179,8,.1);border:1px solid rgba(234,179,8,.25);color:#fde047}
+    .sub-warning-green{background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.2);color:#86efac}
+
+    /* === FEED === */
+    #view-feed{max-width:1200px;margin:0 auto;padding:40px 24px}
+    .feed-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:14px}
+    .feed-hdr h2{font-size:1.45rem}
+    .sub-tag{font-size:13px;color:var(--text2);margin-top:4px}
+    .sub-tag strong{color:var(--text)}
+    .content-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+    .c-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;transition:var(--ease);cursor:pointer}
+    .c-card:hover{border-color:var(--border2);transform:translateY(-2px)}
+    .c-thumb{position:relative;width:100%;padding-top:56.25%;background:var(--bg3);overflow:hidden}
+    .c-thumb img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
+    .c-placeholder{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--text3);font-size:12px}
+    .c-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;background:rgba(0,0,0,.72);border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid rgba(255,255,255,.28)}
+    .c-body{padding:15px}
+    .c-legenda{font-size:13px;color:var(--text2);margin-bottom:12px;min-height:18px}
+    .c-meta{font-size:11px;color:var(--text3)}
+    .c-reactions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px}
+    .r-btn{background:var(--bg3);border:1px solid var(--border2);border-radius:20px;padding:4px 10px;font-size:13px;color:var(--text2);cursor:pointer;transition:var(--ease);display:flex;align-items:center;gap:4px}
+    .r-btn:hover{background:var(--card2);color:var(--text)}
+    /* Text post card */
+    .c-card-text .c-text-area{padding:22px;min-height:140px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(135deg,var(--card) 0%,var(--card2) 100%)}
+    .c-text-content{font-size:14px;color:var(--text);line-height:1.7;margin-bottom:12px;word-break:break-word}
+    .c-text-label{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text3)}
+
+    /* === CHECKOUT === */
+    .modal-checkout{max-width:780px;width:100%;padding:36px}
+    #view-checkout{max-width:860px;margin:0 auto;padding:60px 24px}
+    #view-checkout h2{text-align:center;margin-bottom:10px}
+    .ck-sub{text-align:center;color:var(--text2);margin-bottom:40px;font-size:15px}
+    .checkout-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-bottom:30px}
+    .ck-plan{border:2px solid var(--border);border-radius:var(--radius-lg);padding:22px 20px;cursor:pointer;transition:var(--ease);background:var(--card)}
+    .ck-plan:hover{border-color:var(--border2)} .ck-plan.selected{border-color:var(--red);background:var(--red-glow)}
+    .ck-plan-name{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--text2);margin-bottom:8px}
+    .ck-plan-price{font-size:28px;font-weight:800;letter-spacing:-.04em}
+    .ck-plan-price span{font-size:13px;font-weight:400;color:var(--text2)}
+    .ck-plan-desc{font-size:12px;color:var(--text2);margin-top:5px}
+    .pay-info-box{background:var(--card);border:1px solid var(--border2);border-radius:var(--radius-lg);padding:26px;margin-bottom:22px}
+    .pay-info-box h3{font-size:15px;margin-bottom:14px}
+    .pay-number{font-size:26px;font-weight:800;color:var(--red);letter-spacing:.06em;margin:8px 0}
+    .pay-steps{list-style:none;display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--text2)}
+    .pay-steps li{display:flex;gap:10px}
+    .pay-steps li b{color:var(--text);min-width:18px}
+    .migration-box{background:var(--card);border:1px solid var(--border2);border-radius:var(--radius-lg);padding:22px;margin-top:22px}
+    .migration-box h3{font-size:14px;margin-bottom:14px;color:var(--text2)}
+
+    /* === ADMIN === */
+    #view-admin{max-width:1100px;margin:0 auto;padding:30px 24px}
+    .adm-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;flex-wrap:wrap;gap:10px}
+    .adm-hdr h2{margin-bottom:0}
+    /* Admin scrollable tab bar */
+    .admin-tabs{display:flex;overflow-x:auto;border-bottom:1px solid var(--border);margin-bottom:28px;scrollbar-width:none;-ms-overflow-style:none}
+    .admin-tabs::-webkit-scrollbar{display:none}
+    .a-tab{padding:11px 18px;font-size:13.5px;font-weight:500;color:var(--text2);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:var(--ease);white-space:nowrap;flex-shrink:0}
+    .a-tab.active{color:var(--text);border-bottom-color:var(--red)}
+    .a-tab:hover:not(.active){color:var(--text)}
+    /* Channel sub-tabs */
+    .ch-tabs{display:flex;gap:6px;margin-bottom:20px;flex-wrap:wrap}
+    .ch-tab{padding:7px 16px;font-size:13px;font-weight:600;border-radius:var(--radius);cursor:pointer;border:1px solid var(--border2);color:var(--text2);transition:var(--ease);background:transparent}
+    .ch-tab.active-basico{background:rgba(59,130,246,.14);border-color:rgba(59,130,246,.3);color:#93c5fd}
+    .ch-tab.active-medio{background:rgba(168,85,247,.14);border-color:rgba(168,85,247,.3);color:#d8b4fe}
+    .ch-tab.active-pro{background:rgba(192,26,51,.14);border-color:rgba(192,26,51,.3);color:#fca5a5}
+    /* Upload box */
+    .upload-box{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:30px}
+    .tipo-selector{display:flex;gap:10px;margin-bottom:4px}
+    .tipo-btn{flex:1;padding:10px;border-radius:var(--radius);border:1px solid var(--border2);background:var(--bg3);color:var(--text2);font-size:13px;font-weight:600;cursor:pointer;transition:var(--ease);text-align:center}
+    .tipo-btn.active{border-color:var(--red);background:var(--red-glow);color:var(--text)}
+    .file-drop{position:relative;border:1px dashed var(--border2);border-radius:var(--radius);padding:22px;text-align:center;cursor:pointer;transition:var(--ease)}
+    .file-drop:hover{border-color:var(--red);background:var(--red-glow)}
+    .file-drop input[type="file"]{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;cursor:pointer}
+    .file-drop-label{font-size:13px;color:var(--text2)}
+    .file-drop-label strong{color:var(--text);display:block;font-size:14px;margin-bottom:3px}
+    .file-chosen{font-size:12px;color:var(--green);margin-top:6px}
+    .img-preview-box{max-width:100%;max-height:200px;border-radius:var(--radius);object-fit:contain;border:1px solid var(--border2);margin-top:10px;display:block}
+    /* Progress bar */
+    .progress-wrap{background:var(--bg3);border-radius:100px;height:6px;overflow:hidden;margin-top:10px}
+    .progress-fill{height:100%;background:linear-gradient(90deg,var(--red),#e05070);border-radius:100px;transition:width .3s ease;width:0%}
+    /* Admin content list */
+    .c-admin-list{display:flex;flex-direction:column;gap:10px}
+    .c-admin-card{display:flex;gap:14px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:14px;align-items:center}
+    .c-admin-card:hover{border-color:var(--border2)}
+    .c-admin-thumb{width:80px;height:60px;border-radius:var(--radius);background:var(--bg3);overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;position:relative;font-size:24px}
+    .c-admin-thumb img{width:100%;height:100%;object-fit:cover}
+    .c-star{position:absolute;top:3px;right:3px;color:var(--yellow);font-size:12px;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+    .c-admin-body{flex:1;min-width:0}
+    .c-admin-legenda{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:4px}
+    .c-admin-text-preview{font-size:12px;color:var(--text2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:5px}
+    .c-admin-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .c-admin-meta span{font-size:11.5px;color:var(--text3)}
+    .c-admin-actions{display:flex;gap:6px;flex-shrink:0}
+    /* Dashboard stats */
+    .stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:14px;margin-bottom:28px}
+    .stat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px 22px}
+    .stat-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text2);margin-bottom:8px}
+    .stat-val{font-size:30px;font-weight:800;line-height:1}
+    .stat-sub{font-size:12px;color:var(--text3);margin-top:4px}
+    /* Users table */
+    .users-toolbar{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+    .search-inp{flex:1;min-width:200px}
+    .tbl{width:100%;border-collapse:collapse;font-size:13px}
+    .tbl th{padding:9px 13px;text-align:left;color:var(--text2);font-weight:500;border-bottom:1px solid var(--border);font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+    .tbl td{padding:11px 13px;border-bottom:1px solid var(--border);vertical-align:middle}
+    .tbl tr:hover td{background:var(--card2)}
+    .act-btns{display:flex;gap:5px;flex-wrap:wrap}
+    /* Settings */
+    .settings-section{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:26px;margin-bottom:18px}
+    .settings-section h3{font-size:14px;font-weight:600;margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+    /* Payments summary */
+    .pay-summary-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:14px;margin-bottom:22px}
+
+    /* === MODALS === */
+    .overlay{position:fixed;inset:0;background:rgba(0,0,0,.86);backdrop-filter:blur(7px);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px}
+    .modal{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--radius-lg);width:100%;max-width:430px;padding:34px;position:relative;max-height:90vh;overflow-y:auto}
+    .modal-wide{max-width:560px}
+    .modal-x{position:absolute;top:14px;right:14px;background:none;border:none;color:var(--text2);font-size:22px;cursor:pointer;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:6px}
+    .modal-x:hover{background:var(--card2);color:var(--text)}
+    .modal-title{font-size:1.25rem;font-weight:700;margin-bottom:5px}
+    .modal-sub{font-size:13px;color:var(--text2);margin-bottom:26px}
+    .modal-footer{text-align:center;margin-top:18px;font-size:13px;color:var(--text2)}
+    .modal-footer a{color:var(--red);cursor:pointer}
+    .modal-footer a:hover{text-decoration:underline}
+
+    /* === MEDIA VIEWER === */
+    .media-overlay{position:fixed;inset:0;background:rgba(0,0,0,.96);z-index:300;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+    .media-hdr{position:fixed;top:0;left:0;right:0;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(rgba(0,0,0,.8),transparent)}
+    .media-ttl{font-size:15px;font-weight:600}
+    .media-x{background:none;border:none;color:var(--text);font-size:30px;cursor:pointer;width:42px;height:42px;display:flex;align-items:center;justify-content:center}
+    #media-content video{max-width:90vw;max-height:80vh;border-radius:var(--radius);display:block}
+    #media-content img{max-width:90vw;max-height:80vh;object-fit:contain;border-radius:var(--radius);display:block;user-select:none;-webkit-user-drag:none}
+    .text-viewer{max-width:680px;max-height:80vh;overflow-y:auto;padding:0 10px}
+    .text-viewer-body{font-size:17px;line-height:1.85;color:var(--text);background:var(--bg2);border-radius:var(--radius-lg);padding:32px;border:1px solid var(--border2)}
+
+    /* === SPINNER / EMPTY === */
+    .spinner{width:34px;height:34px;border:3px solid var(--border2);border-top-color:var(--red);border-radius:50%;animation:spin .75s linear infinite;margin:0 auto}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .loading-pg{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:220px;gap:14px;color:var(--text2);font-size:14px}
+    .empty-st{text-align:center;padding:60px 24px;color:var(--text2)}
+    .empty-st h3{color:var(--text);margin-bottom:6px}.empty-st p{font-size:13px}
+
+    /* === TOAST === */
+    #toasts{position:fixed;bottom:22px;right:22px;z-index:999;display:flex;flex-direction:column;gap:7px}
+    .toast{padding:11px 17px;border-radius:var(--radius);font-size:13px;font-weight:500;max-width:340px;animation:tIn .22s ease}
+    .toast-s{background:rgba(34,197,94,.11);border:1px solid rgba(34,197,94,.22);color:#86efac}
+    .toast-e{background:rgba(239,68,68,.11);border:1px solid rgba(239,68,68,.22);color:#fca5a5}
+    .toast-i{background:rgba(99,102,241,.11);border:1px solid rgba(99,102,241,.22);color:#c7d2fe}
+    @keyframes tIn{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+
+    /* === FOOTER === */
+    footer{padding:36px 24px;border-top:1px solid var(--border);text-align:center;color:var(--text3);font-size:12px;margin-top:60px}
+
+    /* === RESPONSIVE === */
+    @media(max-width:700px){
+      nav{padding:0 14px}
+      .nav-brand{font-size:18px}
+      .hero{padding:48px 16px 40px}
+      .hero-eyebrow{font-size:10px;padding:4px 12px;margin-bottom:18px}
+      .hero h1{font-size:30px;line-height:1.22}
+      .hero-sub{font-size:15px;margin-bottom:30px}
+      .hero-ctas{flex-direction:column;gap:10px;width:100%;max-width:340px;margin:0 auto}
+      .hero-ctas .btn{width:100%}
+      .modal{padding:22px 16px;max-height:90vh;overflow-y:auto}
+      .plans-pay-note{font-size:12px;padding:10px 12px}
+      .plan-card{padding:24px 18px}
+      .form-row{grid-template-columns:1fr}
+      #view-admin,#view-feed,#view-checkout{padding:18px 12px}
+      .content-grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+      .plans-grid{grid-template-columns:1fr}
+      .checkout-grid{grid-template-columns:1fr}
+      .nav-actions{gap:4px}
+      .nav-user{display:none}
+      .c-admin-card{flex-wrap:wrap}
+      .c-admin-actions{width:100%;justify-content:flex-end}
+      .stat-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+      .tbl{font-size:12px}
+      .tbl th,.tbl td{padding:7px 8px;font-size:11px}
+      .act-btns{flex-wrap:wrap;gap:4px}
+      .act-btns .btn-xs{padding:3px 6px;font-size:11px}
+      .admin-tabs{overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch}
+      .a-tab{white-space:nowrap;flex-shrink:0}
+      .media-overlay video,.media-overlay img{max-width:100%;max-height:80vh}
+      .lang-sel{margin-right:0}
+    }
+    @media(max-width:420px){
+      .hero h1{font-size:25px}
+      .content-grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+      .stat-grid{grid-template-columns:1fr 1fr}
+    }
+  </style>
+</head>
+<body oncontextmenu="return false;">
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-brand" onclick="brandClick()">CLUB<span class="dot">NOIR</span></div>
+    <div class="nav-actions" id="nav-actions">
+      <div class="lang-sel">
+        <button class="lang-btn active" id="lb-pt" onclick="setLang('pt')">PT</button>
+        <button class="lang-btn" id="lb-en" onclick="setLang('en')">EN</button>
+      </div>
+      <button class="btn btn-secondary btn-sm" onclick="openM('m-login')">Entrar</button>
+      <button class="btn btn-primary btn-sm" onclick="openM('m-register')">Registar</button>
+    </div>
+  </div>
+</nav>
+
+<div id="app">
+
+<!-- ───── HOME ───── -->
+<div id="view-home" style="padding-bottom:80px">
+  <div class="hero">
+    <div class="hero-eyebrow">Apenas Membros</div>
+    <h1>Conteúdo exclusivo<br>feito para os <em>ousados</em></h1>
+    <p class="hero-sub">Junta-te ao Club Noir e desbloqueia uma biblioteca premium curada para quem exige o melhor.</p>
+    <div class="hero-ctas">
+      <button class="btn btn-primary btn-lg" onclick="openM('m-register')">Começar Agora</button>
+      <button class="btn btn-secondary btn-lg" onclick="openM('m-login')">Já tenho conta</button>
+    </div>
+  </div>
+</div>
+
+<!-- ───── FEED ───── -->
+<div id="view-feed" class="hidden">
+  <div style="max-width:1200px;margin:0 auto;padding:40px 24px">
+    <div id="sub-warning-wrap"></div>
+    <div class="feed-hdr">
+      <div>
+        <h2>Biblioteca de Conteúdos</h2>
+        <div class="sub-tag" id="sub-tag"></div>
+      </div>
+      <div id="upgrade-btn-wrap"></div>
+    </div>
+    <div class="content-grid" id="content-grid">
+      <div class="loading-pg" style="grid-column:1/-1"><div class="spinner"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ───── CHECKOUT ───── -->
+<div id="view-checkout" class="hidden">
+  <div style="max-width:860px;margin:0 auto;padding:60px 24px">
+    <h2 style="text-align:center;margin-bottom:10px">Selecciona o teu plano</h2>
+    <p class="ck-sub">A duração do acesso é confirmada após a validação do pagamento.</p>
+    <div class="checkout-grid" id="checkout-grid"></div>
+    <div class="pay-info-box" id="pay-info-box">
+      <h3>Como pagar — recebemos de qualquer carteira móvel</h3>
+      <p class="text-muted" style="font-size:13px">Envia o valor do plano para o número:</p>
+      <div class="pay-number" id="pay-number">—</div>
+      <ul class="pay-steps">
+        <li><b>1.</b><span>Abre o M-Pesa ou e-Mola e efectua a transferência com o valor exacto.</span></li>
+        <li><b>2.</b><span>Copia o SMS de confirmação que receberes.</span></li>
+        <li><b>3.</b><span>Cola o SMS abaixo e clica em Validar.</span></li>
+      </ul>
+      <div class="mt-2">
+        <label class="form-label">Colar SMS de confirmação</label>
+        <textarea id="sms-input" class="form-control" rows="4" placeholder="Ex: Confirmado. Transferiu 99.00MT para +258840000000 em 29/06/26... ID:MP26XXXXXX"></textarea>
+      </div>
+      <div id="ck-err" class="hidden mt-1"></div>
+      <div id="ck-ok" class="hidden mt-1"></div>
+      <button class="btn btn-primary btn-lg btn-block mt-2" id="ck-btn" onclick="doValidarPagamento()">Validar Pagamento</button>
+    </div>
+    <div class="migration-box hidden" id="migration-box">
+      <h3>Mudar de Plano (Upgrade / Downgrade)</h3>
+      <p class="text-muted mt-1 mb-2" style="font-size:13px">Tens assinatura activa. Paga o novo plano e cola o SMS.</p>
+      <textarea id="mg-sms-input" class="form-control" rows="4" placeholder="SMS de confirmação do novo pagamento"></textarea>
+      <div id="mg-err" class="hidden mt-1"></div>
+      <div id="mg-ok" class="hidden mt-1"></div>
+      <button class="btn btn-primary btn-block mt-2" id="mg-btn" onclick="doMigrar()">Migrar plano</button>
+    </div>
+  </div>
+</div>
+
+<!-- ───── ADMIN ───── -->
+<div id="view-admin" class="hidden">
+  <div style="max-width:1100px;margin:0 auto;padding:30px 24px">
+    <div class="adm-hdr">
+      <h2>Painel de Administração</h2>
+      <button class="btn btn-ghost btn-sm" onclick="loadAdminDash()">↻ Actualizar</button>
+    </div>
+    <div class="admin-tabs" id="admin-tabs">
+      <div class="a-tab active" onclick="adminTab('dash',this)">📊 Dashboard</div>
+      <div class="a-tab" onclick="adminTab('publicar',this)">＋ Publicar</div>
+      <div class="a-tab" onclick="adminTab('canal',this)">📺 Canais</div>
+      <div class="a-tab" onclick="adminTab('users',this)">👥 Utilizadores</div>
+      <div class="a-tab" onclick="adminTab('pedidos',this)">🔑 Pedidos de Senha</div>
+      <div class="a-tab" onclick="adminTab('payments',this)">💳 Pagamentos</div>
+      <div class="a-tab" onclick="adminTab('settings',this)">⚙️ Config</div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div id="at-dash">
+      <div id="admin-dash"><div class="loading-pg"><div class="spinner"></div></div></div>
+    </div>
+
+    <!-- PUBLICAR -->
+    <div id="at-publicar" class="hidden">
+      <div class="upload-box">
+        <h3 class="mb-3">Publicar Novo Conteúdo</h3>
+        <div class="modal-form">
+          <div class="form-group">
+            <label class="form-label">Tipo de conteúdo</label>
+            <div class="tipo-selector">
+              <button class="tipo-btn" id="tb-texto" onclick="setTipo('texto')">✍️ Texto</button>
+              <button class="tipo-btn active" id="tb-foto"  onclick="setTipo('foto')">🖼️ Foto</button>
+              <button class="tipo-btn" id="tb-video" onclick="setTipo('video')">🎥 Vídeo</button>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Canal / Janela</label>
+              <select id="up-janela" class="form-control">
+                <option value="basico">Básico</option>
+                <option value="medio">Médio</option>
+                <option value="pro">Pro</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Legenda (opcional)</label>
+              <input type="text" id="up-legenda" class="form-control" placeholder="Descrição do conteúdo">
+            </div>
+          </div>
+          <!-- Texto fields -->
+          <div id="up-texto-wrap" class="form-group hidden">
+            <label class="form-label">Conteúdo do texto</label>
+            <textarea id="up-texto" class="form-control" rows="7" placeholder="Escreve o conteúdo aqui..."></textarea>
+          </div>
+          <!-- File fields -->
+          <div id="up-file-wrap" class="form-group">
+            <label class="form-label">Ficheiro (máx. 50MB)</label>
+            <div class="file-drop">
+              <input type="file" id="up-file" accept="image/*,video/*" onchange="onFileChange(this)">
+              <div class="file-drop-label">
+                <strong>Clica para seleccionar</strong>
+                <span id="up-file-hint">Foto ou vídeo</span>
+              </div>
+              <div id="fl-file" class="file-chosen hidden"></div>
+            </div>
+            <img id="img-preview" class="img-preview-box hidden" alt="pré-visualização">
+          </div>
+          <div id="up-progress-wrap" class="hidden">
+            <div style="font-size:12px;color:var(--text2);margin-bottom:4px">A enviar...</div>
+            <div class="progress-wrap"><div class="progress-fill" id="up-progress-bar"></div></div>
+          </div>
+          <div id="up-err" class="hidden"></div>
+          <button class="btn btn-primary btn-lg" id="up-btn" onclick="doUpload()">Publicar Conteúdo</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CANAIS -->
+    <div id="at-canal" class="hidden">
+      <div class="ch-tabs">
+        <button class="ch-tab active-basico" id="ch-basico" onclick="channelTab('basico',this)">Canal Básico</button>
+        <button class="ch-tab" id="ch-medio"  onclick="channelTab('medio',this)">Canal Médio</button>
+        <button class="ch-tab" id="ch-pro"    onclick="channelTab('pro',this)">Canal Pro</button>
+      </div>
+      <div id="channel-list">
+        <div class="loading-pg"><div class="spinner"></div></div>
+      </div>
+    </div>
+
+    <!-- UTILIZADORES -->
+    <div id="at-users" class="hidden">
+      <div class="users-toolbar">
+        <input type="text" id="us-search" class="form-control search-inp" placeholder="🔍 Procurar por nome ou email..." oninput="scheduleLoadUsers()">
+        <select id="us-plano" class="form-control" style="max-width:160px" onchange="loadAdminUsers()">
+          <option value="">Todos os planos</option>
+          <option value="basico">Básico</option>
+          <option value="medio">Médio</option>
+          <option value="pro">Pro</option>
+        </select>
+        <select id="us-status" class="form-control" style="max-width:160px" onchange="loadAdminUsers()">
+          <option value="">Todos os estados</option>
+          <option value="ativo">Ativos</option>
+          <option value="suspenso">Suspensos</option>
+        </select>
+      </div>
+      <div id="admin-ulist"><div class="loading-pg"><div class="spinner"></div></div></div>
+    </div>
+
+    <!-- PEDIDOS DE SENHA -->
+    <div id="at-pedidos" class="hidden">
+      <div class="users-toolbar">
+        <select id="ps-status" class="form-control" style="max-width:200px" onchange="loadAdminPedidosSenha()">
+          <option value="">Todos os pedidos</option>
+          <option value="pendente">Pendentes</option>
+          <option value="enviado">Já enviados</option>
+        </select>
+      </div>
+      <div id="admin-pedidos"><div class="loading-pg"><div class="spinner"></div></div></div>
+    </div>
+
+    <!-- PAGAMENTOS -->
+    <div id="at-payments" class="hidden">
+      <div id="admin-payments"><div class="loading-pg"><div class="spinner"></div></div></div>
+    </div>
+
+    <!-- CONFIGURAÇÕES -->
+    <div id="at-settings" class="hidden">
+      <div id="admin-settings"><div class="loading-pg"><div class="spinner"></div></div></div>
+    </div>
+  </div>
+</div><!-- #view-admin -->
+
+</div><!-- #app -->
+
+<footer>
+  <p>© Club Noir — Todos os direitos reservados. Apenas para maiores de 18 anos.</p>
+</footer>
+
+<!-- ═══ MODALS ═══ -->
+
+<!-- Plans overlay -->
+<div id="m-plans" class="overlay hidden">
+  <div class="modal" style="max-width:720px;width:100%">
+    <button class="modal-x" onclick="closeM('m-plans')">×</button>
+    <div class="modal-title">Escolhe o teu plano</div>
+    <div class="modal-sub">Cancela quando quiseres.</div>
+    <div class="plans-pay-note">💳 Escolhe o teu plano e paga via carteira móvel (M-Pesa ou e-Mola) para fazeres parte dos membros e teres acesso.</div>
+    <div class="plans-grid" id="modal-plans" style="margin-top:18px"></div>
+  </div>
+</div>
+
+<!-- Checkout overlay -->
+<div id="m-checkout" class="overlay hidden">
+  <div class="modal" style="max-width:780px;width:100%;padding:36px">
+    <button class="modal-x" onclick="closeM('m-checkout')">×</button>
+    <div class="modal-title">Selecciona o teu plano</div>
+    <p class="modal-sub">A duração do acesso é confirmada após a validação.</p>
+    <div class="checkout-grid" id="checkout-grid-ov"></div>
+    <div class="pay-info-box" id="pay-info-box-ov">
+      <h3>Como pagar</h3>
+      <p class="text-muted" style="font-size:13px">Envia o valor exacto para:</p>
+      <div class="pay-number" id="pay-number-ov">—</div>
+      <ul class="pay-steps">
+        <li><b>1.</b><span>Abre M-Pesa ou e-Mola e transfere o valor exacto.</span></li>
+        <li><b>2.</b><span>Copia o SMS de confirmação.</span></li>
+        <li><b>3.</b><span>Cola abaixo e clica Validar.</span></li>
+      </ul>
+      <div class="mt-2">
+        <label class="form-label">SMS de confirmação (completo)</label>
+        <textarea id="sms-input-ov" class="form-control" rows="4" placeholder="Ex: Confirmado. Transferiu 99.00MT para +258840000000..."></textarea>
+      </div>
+      <div id="ck-err-ov" class="hidden mt-1"></div>
+      <div id="ck-ok-ov"  class="hidden mt-1"></div>
+      <button class="btn btn-primary btn-lg btn-block mt-2" id="ck-btn-ov" onclick="doValidarPagamentoOv()">Validar Pagamento</button>
+    </div>
+    <div class="migration-box hidden" id="migration-box-ov">
+      <h3>Mudar de Plano</h3>
+      <p class="text-muted mt-1 mb-2" style="font-size:13px">Tens assinatura activa. Paga o novo plano e cola o SMS.</p>
+      <textarea id="mg-sms-input-ov" class="form-control" rows="4" placeholder="SMS de confirmação"></textarea>
+      <div id="mg-err-ov" class="hidden mt-1"></div>
+      <div id="mg-ok-ov"  class="hidden mt-1"></div>
+      <button class="btn btn-primary btn-block mt-2" id="mg-btn-ov" onclick="doMigrarOv()">Migrar plano</button>
+    </div>
+  </div>
+</div>
+
+<!-- Login -->
+<div id="m-login" class="overlay hidden">
+  <div class="modal">
+    <button class="modal-x" onclick="closeM('m-login')">×</button>
+    <div class="modal-title">Bem-vindo de volta</div>
+    <div class="modal-sub">Entra na tua conta Club Noir</div>
+    <div class="modal-form">
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input type="email" id="l-email" class="form-control" placeholder="o.teu@email.com" onkeydown="if(event.key==='Enter')doLogin()">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input type="password" id="l-pass" class="form-control" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()">
+      </div>
+      <div id="l-err" class="hidden"></div>
+      <button class="btn btn-primary btn-block btn-lg" id="l-btn" onclick="doLogin()">Entrar</button>
+      <div class="modal-footer" style="margin-top:10px"><a onclick="abrirEsqueciSenha()">Esqueci a senha</a></div>
+    </div>
+    <div class="modal-footer">Sem conta? <a onclick="switchM('m-login','m-register')">Registar</a></div>
+  </div>
+</div>
+
+<!-- Esqueci a senha -->
+<div id="m-esqueci" class="overlay hidden">
+  <div class="modal">
+    <button class="modal-x" onclick="closeM('m-esqueci')">×</button>
+    <div class="modal-title">Esqueci a senha</div>
+    <div class="modal-sub">Diz-nos onde queres receber a nova senha. A equipa contacta-te diretamente.</div>
+    <div class="modal-form">
+      <div class="form-group">
+        <label class="form-label">Email da conta</label>
+        <input type="email" id="es-email" class="form-control" placeholder="o.teu@email.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Onde queres receber a nova senha?</label>
+        <div class="tipo-selector">
+          <button class="tipo-btn active" id="es-canal-telefone" onclick="esColherCanal('telefone')">📱 Número</button>
+          <button class="tipo-btn" id="es-canal-email" onclick="esColherCanal('email')">✉️ Email</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" id="es-contacto-label">O teu número de telefone</label>
+        <input type="text" id="es-contacto" class="form-control" placeholder="+258 8XX XXX XXX">
+      </div>
+      <div id="es-err" class="hidden"></div>
+      <div id="es-ok" class="hidden"></div>
+      <button class="btn btn-primary btn-block btn-lg" id="es-btn" onclick="doEsqueciSenha()">Confirmar e Enviar Pedido</button>
+    </div>
+    <div class="modal-footer"><a onclick="switchM('m-esqueci','m-login')">Voltar ao login</a></div>
+  </div>
+</div>
+
+<!-- Register -->
+<div id="m-register" class="overlay hidden">
+  <div class="modal">
+    <button class="modal-x" onclick="closeM('m-register')">×</button>
+    <div class="modal-title">Criar conta</div>
+    <div class="modal-sub">Tens de ter 18 anos ou mais para aderires.</div>
+    <div class="modal-form">
+      <div class="form-group">
+        <label class="form-label">Nome completo</label>
+        <input type="text" id="r-nome" class="form-control" placeholder="O teu nome">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input type="email" id="r-email" class="form-control" placeholder="o.teu@email.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input type="password" id="r-pass" class="form-control" placeholder="Mínimo 6 caracteres" onkeydown="if(event.key==='Enter')doRegister()">
+      </div>
+      <div class="checkbox-wrap">
+        <input type="checkbox" id="r-age">
+        <label for="r-age">Confirmo que tenho 18 anos ou mais e aceito os termos de serviço.</label>
+      </div>
+      <div id="r-err" class="hidden"></div>
+      <button class="btn btn-primary btn-block btn-lg" id="r-btn" onclick="doRegister()">Criar Conta</button>
+    </div>
+    <div class="modal-footer">Já és membro? <a onclick="switchM('m-register','m-login')">Entrar</a></div>
+  </div>
+</div>
+
+<!-- Edit content modal -->
+<div id="m-edit-content" class="overlay hidden">
+  <div class="modal modal-wide">
+    <button class="modal-x" onclick="closeM('m-edit-content')">×</button>
+    <div class="modal-title">Editar Conteúdo</div>
+    <div class="modal-form">
+      <input type="hidden" id="ec-id">
+      <div class="form-group">
+        <label class="form-label">Legenda</label>
+        <input type="text" id="ec-legenda" class="form-control" placeholder="Legenda (opcional)">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Canal</label>
+        <select id="ec-janela" class="form-control">
+          <option value="basico">Básico</option>
+          <option value="medio">Médio</option>
+          <option value="pro">Pro</option>
+        </select>
+      </div>
+      <div id="ec-texto-wrap" class="form-group hidden">
+        <label class="form-label">Conteúdo do texto</label>
+        <textarea id="ec-texto" class="form-control" rows="7"></textarea>
+      </div>
+      <div class="checkbox-wrap">
+        <input type="checkbox" id="ec-destacado">
+        <label for="ec-destacado">Destacar este conteúdo (aparece no topo do feed)</label>
+      </div>
+      <div id="ec-err" class="hidden"></div>
+      <button class="btn btn-primary btn-block" onclick="saveContentEdit()">Guardar Alterações</button>
+    </div>
+  </div>
+</div>
+
+<!-- Change plan modal -->
+<div id="m-change-plan" class="overlay hidden">
+  <div class="modal">
+    <button class="modal-x" onclick="closeM('m-change-plan')">×</button>
+    <div class="modal-title">Alterar Plano</div>
+    <div class="modal-sub" id="cp-user-info" style="margin-bottom:20px"></div>
+    <div class="modal-form">
+      <input type="hidden" id="cp-uid">
+      <div class="form-group">
+        <label class="form-label">Novo plano</label>
+        <select id="cp-plano" class="form-control">
+          <option value="">Sem plano (revogar acesso)</option>
+          <option value="basico">Básico</option>
+          <option value="medio">Médio</option>
+          <option value="pro">Pro</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Dias de acesso</label>
+        <input type="number" id="cp-dias" class="form-control" value="7" min="1" max="365">
+      </div>
+      <div id="cp-err" class="hidden"></div>
+      <button class="btn btn-primary btn-block" onclick="saveAlterarPlano()">Confirmar Alteração</button>
+    </div>
+  </div>
+</div>
+
+<!-- Reset password modal -->
+<div id="m-reset-pwd" class="overlay hidden">
+  <div class="modal">
+    <button class="modal-x" onclick="closeM('m-reset-pwd')">×</button>
+    <div class="modal-title">Redefinir Password</div>
+    <div class="modal-sub" id="rp-user-info" style="margin-bottom:8px"></div>
+    <p style="font-size:12px;color:var(--text3);margin-bottom:16px">A password actual está encriptada e não pode ser consultada. Só é possível definir uma nova.</p>
+    <div class="modal-form">
+      <input type="hidden" id="rp-uid">
+      <div class="form-group">
+        <label class="form-label">Nova password <span style="color:var(--text3)">(deixa em branco para gerar automaticamente)</span></label>
+        <input type="text" id="rp-nova" class="form-control" placeholder="Nova password (mín. 6 caracteres)">
+      </div>
+      <div id="rp-result" class="hidden mt-1"></div>
+      <div id="rp-err" class="hidden"></div>
+      <button class="btn btn-primary btn-block" onclick="saveResetPwd()">Redefinir Password</button>
+    </div>
+  </div>
+</div>
+
+<!-- Media Viewer -->
+<div id="m-media" class="media-overlay hidden" onclick="if(event.target===this)closeMedia()">
+  <div class="media-hdr">
+    <span class="media-ttl" id="media-ttl"></span>
+    <button class="media-x" onclick="closeMedia()">×</button>
+  </div>
+  <div id="media-content" oncontextmenu="return false;"></div>
+</div>
+
+<div id="toasts"></div>
+
+<script>
+// ================================================================
+// STATE
+// ================================================================
+let tok     = localStorage.getItem('cn_tok') || null;
+let me      = null;
+let selPlan = null;
+let payInfo = null;
+let esCanalAtual = 'telefone';
+let lang    = localStorage.getItem('cn_lang') || 'pt';
+
+// Caches to avoid re-serialising data into onclick attrs
+const feedCache    = new Map();
+const contentCache = new Map();
+const userCache    = new Map();
+
+let currentChannel  = 'basico';
+let usersDebounceTimer = null;
+
+// ================================================================
+// API HELPER
+// ================================================================
+async function api(method, url, body, isFormData) {
+  const opts = { method, headers: {} };
+  if (tok) opts.headers['Authorization'] = 'Bearer ' + tok;
+  if (body && !isFormData) {
+    opts.headers['Content-Type'] = 'application/json';
+    opts.body = JSON.stringify(body);
+  } else if (body && isFormData) {
+    opts.body = body;
+  }
+  const res  = await fetch(url, opts);
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.erro || data.error || 'Erro ' + res.status);
+  return data;
+}
+
+// XHR upload with progress
+function xhrUpload(url, fd, onProgress) {
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', url);
+    if (tok) xhr.setRequestHeader('Authorization', 'Bearer ' + tok);
+    xhr.upload.addEventListener('progress', e => {
+      if (e.lengthComputable && onProgress) onProgress(Math.round(e.loaded / e.total * 100));
+    });
+    xhr.addEventListener('load', () => {
+      try {
+        const data = JSON.parse(xhr.responseText);
+        if (xhr.status >= 200 && xhr.status < 300) resolve(data);
+        else reject(new Error(data.erro || 'Erro ' + xhr.status));
+      } catch { reject(new Error('Resposta inválida.')); }
+    });
+    xhr.addEventListener('error', () => reject(new Error('Erro de rede.')));
+    xhr.send(fd);
+  });
+}
+
+// ================================================================
+// BOOT
+// ================================================================
+async function boot() {
+  applyLang();
+  applyStaticText();
+  if (tok) {
+    try {
+      const r = await api('GET', '/api/me');
+      me = r.user;
+      renderNav();
+      route();
+    } catch(_) { signout(true); }
+  } else {
+    show('home');
+  }
+}
+
+// ================================================================
+// i18n
+// ================================================================
+function t(k) {
+  const T = {
+    pt: {
+      plan_basico:'Básico', plan_medio:'Médio', plan_pro:'Pro',
+      plan_popular:'Mais Popular', plan_week:'semana',
+      pf_basico:['Acesso aos conteúdos Básicos','Streaming em HD','Reagir com emojis'],
+      pf_medio:['Tudo do Básico','Conteúdos Médios desbloqueados','Streaming HD+'],
+      pf_pro:['Tudo do Médio','Acesso total — todos os conteúdos','Maior qualidade disponível'],
+    },
+    en: {
+      plan_basico:'Basic', plan_medio:'Medium', plan_pro:'Pro',
+      plan_popular:'Most Popular', plan_week:'week',
+      pf_basico:['Access to Basic content','HD streaming','React with emojis'],
+      pf_medio:['Everything in Basic','Medium tier unlocked','HD+ streaming'],
+      pf_pro:['Everything in Medium','Full access — all content','Highest quality'],
+    },
+  };
+  return (T[lang] || T.pt)[k] || (T.pt)[k] || k;
+}
+
+function planNome(p) {
+  return { basico: t('plan_basico'), medio: t('plan_medio'), pro: t('plan_pro') }[p] || p || '—';
+}
+
+function applyLang() {
+  document.getElementById('lb-pt')?.classList.toggle('active', lang === 'pt');
+  document.getElementById('lb-en')?.classList.toggle('active', lang === 'en');
+}
+
+function setLang(l) {
+  lang = l;
+  localStorage.setItem('cn_lang', l);
+  applyLang();
+  renderNav();
+  applyStaticText();
+  // Re-renderizar qualquer secção dinâmica que já esteja visível
+  if (!document.getElementById('m-plans')?.classList.contains('hidden')) loadModalPlans();
+  if (!document.getElementById('m-checkout')?.classList.contains('hidden')) { renderCkPlans(); renderCkPlansOv(); }
+  const feedVisible = !document.getElementById('view-feed')?.classList.contains('hidden');
+  if (feedVisible) loadFeed();
+  const checkoutVisible = !document.getElementById('view-checkout')?.classList.contains('hidden');
+  if (checkoutVisible) renderCkPlans();
+}
+
+// Textos estáticos da Home que precisam de tradução ao trocar de idioma
+function applyStaticText() {
+  const T = {
+    pt: {
+      eyebrow: 'Apenas Membros',
+      title: 'Conteúdo exclusivo<br>feito para os <em>ousados</em>',
+      sub: 'Junta-te ao Club Noir e desbloqueia uma biblioteca premium curada para quem exige o melhor.',
+      cta1: 'Começar Agora', cta2: 'Já tenho conta',
+      footer: '© Club Noir — Todos os direitos reservados. Apenas para maiores de 18 anos.',
+    },
+    en: {
+      eyebrow: 'Members Only',
+      title: 'Exclusive content<br>made for the <em>bold</em>',
+      sub: 'Join Club Noir and unlock a curated premium library for those who demand the best.',
+      cta1: 'Start Now', cta2: 'I already have an account',
+      footer: '© Club Noir — All rights reserved. 18+ only.',
+    },
+  };
+  const s = T[lang] || T.pt;
+  const eyebrowEl = document.querySelector('.hero-eyebrow');
+  const titleEl   = document.querySelector('.hero h1');
+  const subEl     = document.querySelector('.hero-sub');
+  const ctaWrap   = document.querySelector('.hero-ctas');
+  const footerEl  = document.querySelector('footer p');
+  if (eyebrowEl) eyebrowEl.textContent = s.eyebrow;
+  if (titleEl)   titleEl.innerHTML = s.title;
+  if (subEl)     subEl.textContent = s.sub;
+  if (ctaWrap) {
+    const btns = ctaWrap.querySelectorAll('button');
+    if (btns[0]) btns[0].textContent = s.cta1;
+    if (btns[1]) btns[1].textContent = s.cta2;
+  }
+  if (footerEl) footerEl.textContent = s.footer;
+}
+
+// ================================================================
+// VIEWS
+// ================================================================
+const VIEWS = ['home','feed','checkout','admin'];
+
+function show(v) {
+  VIEWS.forEach(id => {
+    const el = document.getElementById('view-' + id);
+    if (el) el.classList.toggle('hidden', id !== v);
+  });
+  window.scrollTo(0, 0);
+  if (v === 'feed')     loadFeed();
+  if (v === 'checkout') loadCheckout();
+  if (v === 'admin')    loadAdminDash();
+}
+
+function brandClick() { me ? route() : show('home'); }
+
+function route() {
+  if (!me) return show('home');
+  if (me.isAdmin) return show('admin');
+  const ativo = me.plano && me.assinaturaAte && new Date(me.assinaturaAte) > new Date();
+  if (ativo) show('feed'); else { show('home'); openCheckoutOverlay(); }
+}
+
+// ================================================================
+// NAV
+// ================================================================
+function renderNav() {
+  const el = document.getElementById('nav-actions');
+  const langHtml = `<div class="lang-sel">
+    <button class="lang-btn ${lang==='pt'?'active':''}" id="lb-pt" onclick="setLang('pt')">PT</button>
+    <button class="lang-btn ${lang==='en'?'active':''}" id="lb-en" onclick="setLang('en')">EN</button>
+  </div>`;
+
+  if (!me) {
+    el.innerHTML = `${langHtml}
+      <button class="btn btn-secondary btn-sm" onclick="openM('m-login')">Entrar</button>
+      <button class="btn btn-primary btn-sm" onclick="openM('m-register')">Registar</button>`;
+    return;
+  }
+
+  const ativo = me.plano && me.assinaturaAte && new Date(me.assinaturaAte) > new Date();
+  let badge = '';
+  if (me.isAdmin)  badge = `<span class="badge badge-admin">Admin</span>`;
+  else if (ativo)  badge = `<span class="badge badge-${me.plano}">${planNome(me.plano)}</span>`;
+
+  el.innerHTML = `${langHtml}
+    <span class="nav-user">${esc(me.nome)} ${badge}</span>
+    ${me.isAdmin ? `<button class="btn btn-secondary btn-sm" onclick="show('admin')">Admin</button>` : ''}
+    ${!me.isAdmin && ativo && me.plano !== 'pro' ? `<button class="btn btn-primary btn-sm" onclick="openCheckoutOverlay()">Upgrade</button>` : ''}
+    <button class="btn btn-ghost btn-sm" onclick="signout()">Sair</button>`;
+}
+
+// ================================================================
+// MODALS
+// ================================================================
+function openM(id)  { document.getElementById(id)?.classList.remove('hidden'); }
+function closeM(id) { document.getElementById(id)?.classList.add('hidden'); }
+function switchM(from, to) { closeM(from); openM(to); }
+
+function showErr(id, msg) {
+  const e = document.getElementById(id);
+  if (!e) return;
+  e.className = 'form-error'; e.innerHTML = msg; e.classList.remove('hidden');
+}
+function showOk(id, msg) {
+  const e = document.getElementById(id);
+  if (!e) return;
+  e.className = 'form-success'; e.innerHTML = msg; e.classList.remove('hidden');
+}
+function clearMsg(id) {
+  const e = document.getElementById(id);
+  if (e) { e.className = ''; e.classList.add('hidden'); e.textContent = ''; }
+}
+
+document.querySelectorAll('.overlay').forEach(o => {
+  o.addEventListener('click', e => { if (e.target === o) o.classList.add('hidden'); });
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.overlay:not(.hidden)').forEach(m => m.classList.add('hidden'));
+    closeMedia();
+  }
+});
+
+// ================================================================
+// AUTH
+// ================================================================
+async function doLogin() {
+  clearMsg('l-err');
+  const email = document.getElementById('l-email').value.trim();
+  const pass  = document.getElementById('l-pass').value;
+  if (!email || !pass) return showErr('l-err', 'Preenche todos os campos.');
+  const btn = document.getElementById('l-btn');
+  btn.disabled = true; btn.textContent = '...';
+  try {
+    const r = await api('POST', '/api/auth/login', { email, password: pass });
+    tok = r.token; me = r.user;
+    localStorage.setItem('cn_tok', tok);
+    closeM('m-login'); renderNav();
+    toast('Bem-vindo, ' + me.nome + '!', 's');
+    const ativo = me.plano && me.assinaturaAte && new Date(me.assinaturaAte) > new Date();
+    if (selPlan && !ativo) {
+      setTimeout(() => openCheckoutOverlay(selPlan), 300);
+    } else if (!ativo && !me.isAdmin) {
+      setTimeout(() => openPlanModal(), 300);
+    } else { route(); }
+  } catch(e) { showErr('l-err', e.message); }
+  finally { btn.disabled = false; btn.textContent = 'Entrar'; }
+}
+
+function abrirEsqueciSenha() {
+  document.getElementById('es-email').value = '';
+  document.getElementById('es-contacto').value = '';
+  esColherCanal('telefone');
+  clearMsg('es-err'); clearMsg('es-ok');
+  switchM('m-login', 'm-esqueci');
+}
+
+function esColherCanal(canal) {
+  esCanalAtual = canal;
+  document.getElementById('es-canal-telefone').classList.toggle('active', canal === 'telefone');
+  document.getElementById('es-canal-email').classList.toggle('active', canal === 'email');
+  const label = document.getElementById('es-contacto-label');
+  const input = document.getElementById('es-contacto');
+  if (canal === 'telefone') {
+    label.textContent = 'O teu número de telefone';
+    input.placeholder = '+258 8XX XXX XXX';
+  } else {
+    label.textContent = 'O teu email de contacto';
+    input.placeholder = 'o.teu@email.com';
+  }
+}
+
+async function doEsqueciSenha() {
+  clearMsg('es-err'); clearMsg('es-ok');
+  const email    = document.getElementById('es-email').value.trim();
+  const contacto = document.getElementById('es-contacto').value.trim();
+  if (!email)    return showErr('es-err', 'Indica o email da tua conta.');
+  if (!contacto) return showErr('es-err', 'Indica onde queres receber a nova senha.');
+  const btn = document.getElementById('es-btn');
+  btn.disabled = true; btn.textContent = '...';
+  try {
+    const r = await api('POST', '/api/auth/esqueci-senha', { email, canal: esCanalAtual, contacto });
+    showOk('es-ok', r.mensagem || '✓ Pedido enviado. A equipa vai contactar-te em breve.');
+    setTimeout(() => closeM('m-esqueci'), 2500);
+  } catch(e) { showErr('es-err', e.message); }
+  finally { btn.disabled = false; btn.textContent = 'Confirmar e Enviar Pedido'; }
+}
+
+async function doRegister() {
+  clearMsg('r-err');
+  const nome  = document.getElementById('r-nome').value.trim();
+  const email = document.getElementById('r-email').value.trim();
+  const pass  = document.getElementById('r-pass').value;
+  const age   = document.getElementById('r-age').checked;
+  if (!nome || !email || !pass) return showErr('r-err', 'Preenche todos os campos.');
+  if (!age) return showErr('r-err', 'Confirma que tens 18 anos ou mais.');
+  if (pass.length < 6) return showErr('r-err', 'A password deve ter pelo menos 6 caracteres.');
+  const btn = document.getElementById('r-btn');
+  btn.disabled = true; btn.textContent = '...';
+  try {
+    const r = await api('POST', '/api/auth/register', { nome, email, password: pass });
+    tok = r.token; me = r.user;
+    localStorage.setItem('cn_tok', tok);
+    closeM('m-register'); renderNav();
+    toast('Conta criada! Bem-vindo, ' + me.nome, 's');
+    if (selPlan) setTimeout(() => openCheckoutOverlay(selPlan), 300);
+    else setTimeout(() => openPlanModal(), 300);
+  } catch(e) { showErr('r-err', e.message); }
+  finally { btn.disabled = false; btn.textContent = 'Criar Conta'; }
+}
+
+function signout(silent) {
+  tok = null; me = null;
+  localStorage.removeItem('cn_tok');
+  renderNav(); show('home');
+  if (!silent) toast('Sessão terminada.', 'i');
+}
+
+// ================================================================
+// HOME PLANS
+// ================================================================
+function openPlanModal() { loadModalPlans(); openM('m-plans'); }
+
+function loadModalPlans() {
+  const el = document.getElementById('modal-plans');
+  if (!el) return;
+  const plist = [
+    { id: 'basico', valor: 99,  featured: false },
+    { id: 'medio',  valor: 199, featured: true  },
+    { id: 'pro',    valor: 399, featured: false },
+  ];
+  el.innerHTML = plist.map(p => `
+    <div class="plan-card ${p.featured?'featured':''}">
+      ${p.featured ? `<div class="plan-tag">${t('plan_popular')}</div>` : ''}
+      <div class="plan-name">${planNome(p.id)}</div>
+      <div class="plan-price">${p.valor}<span> MT</span></div>
+      <ul class="plan-features">${(t('pf_'+p.id)||[]).map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
+      <button class="btn btn-block ${p.featured?'btn-primary':'btn-secondary'}" onclick="planCTA('${p.id}')">
+        Obter ${planNome(p.id)}
+      </button>
+    </div>`).join('');
+}
+
+function planCTA(id) {
+  selPlan = id;
+  closeM('m-plans');
+  if (!me) { openM('m-register'); return; }
+  openCheckoutOverlay(id);
+}
+
+// ================================================================
+// FEED
+// ================================================================
+const EMOJIS = ['🍆','🍼','🔥','😍','🍑','🥵','👎🏾'];
+
+// Cache de blob URLs já carregados, para não re-pedir o mesmo media
+const mediaBlobCache = new Map();
+
+async function carregarMediaAutenticada(id) {
+  if (mediaBlobCache.has(id)) return mediaBlobCache.get(id);
+  try {
+    const res = await fetch(`/api/conteudo/${id}/media`, {
+      headers: tok ? { Authorization: 'Bearer ' + tok } : {},
+    });
+    if (!res.ok) throw new Error('Falha ao carregar media');
+    const blob = await res.blob();
+    const url  = URL.createObjectURL(blob);
+    mediaBlobCache.set(id, url);
+    return url;
+  } catch (_) { return null; }
+}
+
+async function loadFeed() {
+  const grid = document.getElementById('content-grid');
+  grid.innerHTML = '<div class="loading-pg" style="grid-column:1/-1"><div class="spinner"></div></div>';
+
+  // Subscription info bar
+  renderSubWarning();
+
+  try {
+    const d = await api('GET', '/api/feed');
+    feedCache.clear();
+    if (!d.conteudos || !d.conteudos.length) {
+      grid.innerHTML = `<div class="empty-st" style="grid-column:1/-1">
+        <h3>Sem conteúdo ainda</h3><p>Volta em breve.</p></div>`;
+      return;
+    }
+    d.conteudos.forEach(c => feedCache.set(c._id, c));
+    grid.innerHTML = d.conteudos.map(c => renderCard(c)).join('');
+    // Carregar fotos e vídeos de forma autenticada após o render (pré-visualização sem precisar clicar)
+    d.conteudos.filter(c => c.tipo === 'foto').forEach(async c => {
+      const url = await carregarMediaAutenticada(c._id);
+      const img = grid.querySelector(`.c-thumb-img-${c._id}`);
+      if (img && url) img.src = url;
+    });
+    d.conteudos.filter(c => c.tipo === 'video').forEach(async c => {
+      const url = await carregarMediaAutenticada(c._id);
+      const vid = grid.querySelector(`.c-thumb-vid-${c._id}`);
+      if (vid && url) { vid.src = url; vid.currentTime = 0.1; }
+    });
+  } catch(e) {
+    grid.innerHTML = `<p class="text-muted" style="grid-column:1/-1;padding:40px;text-align:center">${esc(e.message)}</p>`;
+  }
+}
+
+function renderSubWarning() {
+  const wrap = document.getElementById('sub-warning-wrap');
+  if (!wrap || !me) return;
+  const tag  = document.getElementById('sub-tag');
+  const upgWrap = document.getElementById('upgrade-btn-wrap');
+
+  if (!me.assinaturaAte) { wrap.innerHTML = ''; return; }
+  const ate  = new Date(me.assinaturaAte);
+  const now  = Date.now();
+  const diff = ate - now;
+  const days = Math.max(0, Math.ceil(diff / 86400000));
+
+  if (tag) tag.innerHTML = `Plano: <strong>${planNome(me.plano)}</strong> — ${days} dia(s) restante(s)`;
+  if (upgWrap) {
+    upgWrap.innerHTML = me.plano !== 'pro' && diff > 0
+      ? `<button class="btn btn-primary btn-sm" onclick="openCheckoutOverlay()">Fazer Upgrade</button>` : '';
+  }
+
+  if (diff <= 0) {
+    wrap.innerHTML = `<div class="sub-warning-bar sub-warning-red">⚠️ A tua assinatura expirou. <button class="btn btn-primary btn-sm" onclick="openCheckoutOverlay()">Renovar agora</button></div>`;
+  } else if (days <= 1) {
+    wrap.innerHTML = `<div class="sub-warning-bar sub-warning-red">⚠️ A tua assinatura expira hoje! <button class="btn btn-primary btn-sm" onclick="openCheckoutOverlay()">Renovar</button></div>`;
+  } else if (days <= 3) {
+    wrap.innerHTML = `<div class="sub-warning-bar sub-warning-yellow">⏰ A tua assinatura expira em ${days} dia(s). <button class="btn btn-warn btn-sm" onclick="openCheckoutOverlay()">Renovar</button></div>`;
+  } else {
+    wrap.innerHTML = `<div class="sub-warning-bar sub-warning-green">✓ Plano <strong>${planNome(me.plano)}</strong> — ${days} dia(s) restante(s)</div>`;
+  }
+}
+
+function renderCard(c) {
+  // Text post — different card style
+  if (c.tipo === 'texto') {
+    const preview = (c.texto || '').substring(0, 180) + (c.texto?.length > 180 ? '…' : '');
+    const dt = new Date(c.criadoEm).toLocaleDateString(lang==='pt'?'pt-MZ':'en-GB');
+    const reacoes = c.reacoes || {};
+    const reBtn = EMOJIS.map(em => {
+      const cnt = reacoes[em] || 0;
+      return `<button class="r-btn" onclick="reagir('${c._id}','${em}',this)">${em}${cnt>0?' '+cnt:''}</button>`;
+    }).join('');
+    return `<div class="c-card c-card-text" data-cid="${c._id}" onclick="onCardClick('${c._id}')">
+      <div class="c-text-area">
+        <div class="c-text-content">${esc(preview)}</div>
+        <div class="c-text-label">
+          <span class="type-badge type-texto">texto</span>
+          <span class="badge badge-${c.janela}">${planNome(c.janela)}</span>
+          ${c.destacado ? '<span style="color:var(--yellow)">★ Destacado</span>' : ''}
+        </div>
+      </div>
+      <div class="c-body">
+        <div class="c-legenda">${esc(c.legenda) || '&nbsp;'}</div>
+        <div class="c-meta">${dt}</div>
+        <div class="c-reactions" onclick="event.stopPropagation()">${reBtn}</div>
+      </div>
+    </div>`;
+  }
+
+  // Photo / Video card
+  const isVideo = c.tipo === 'video';
+  const thumb = isVideo
+    ? `<video class="c-thumb-vid-${c._id}" muted playsinline preload="metadata" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;background:var(--bg3)"></video>
+       <div class="c-play"><svg width="16" height="16" viewBox="0 0 24 24" fill="white"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>`
+    : `<img class="c-thumb-img-${c._id}" alt="${esc(c.legenda)}" loading="lazy" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;background:var(--card2)">`;
+
+  const reacoes = c.reacoes || {};
+  const reBtn = EMOJIS.map(em => {
+    const cnt = reacoes[em] || 0;
+    return `<button class="r-btn" onclick="reagir('${c._id}','${em}',this)">${em}${cnt>0?' '+cnt:''}</button>`;
+  }).join('');
+  const dt = new Date(c.criadoEm).toLocaleDateString(lang==='pt'?'pt-MZ':'en-GB');
+
+  return `<div class="c-card" data-cid="${c._id}" onclick="onCardClick('${c._id}')">
+    <div class="c-thumb">${thumb}
+      <span class="badge badge-${c.janela}" style="position:absolute;top:9px;right:9px">${planNome(c.janela)}</span>
+      ${c.destacado ? '<span style="position:absolute;top:9px;left:9px;color:var(--yellow);font-size:16px;text-shadow:0 1px 3px rgba(0,0,0,.8)">★</span>' : ''}
+    </div>
+    <div class="c-body">
+      <div class="c-legenda">${esc(c.legenda) || '&nbsp;'}</div>
+      <div class="c-meta">${dt}</div>
+      <div class="c-reactions" onclick="event.stopPropagation()">${reBtn}</div>
+    </div>
+  </div>`;
+}
+
+function onCardClick(id) {
+  const c = feedCache.get(id);
+  if (!c) return;
+  openMedia(c._id, c.tipo, c.legenda, c.texto);
+}
+
+async function reagir(id, emoji, btn) {
+  try {
+    const r = await api('POST', `/api/conteudo/${id}/reagir`, { emoji });
+    const wrap = btn.closest('.c-reactions');
+    const newR = r.reacoes || {};
+    wrap.querySelectorAll('.r-btn').forEach(b => {
+      const em = b.textContent.trim().split(' ')[0];
+      if (EMOJIS.includes(em)) b.textContent = em + (newR[em] > 0 ? ' ' + newR[em] : '');
+    });
+  } catch(e) { toast(e.message, 'e'); }
+}
+
+// ================================================================
+// MEDIA VIEWER
+// ================================================================
+async function openMedia(id, tipo, legenda, texto) {
+  document.getElementById('media-ttl').textContent = legenda || '';
+  const c = document.getElementById('media-content');
+
+  if (tipo === 'texto') {
+    c.innerHTML = `<div class="text-viewer"><div class="text-viewer-body">${esc(texto || '').replace(/\n/g, '<br>')}</div></div>`;
+    document.getElementById('m-media').classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+    // Register view in background
+    api('GET', `/api/conteudo/${id}/media`).catch(() => {});
+    return;
+  }
+
+  c.innerHTML = `<div class="loading-pg"><div class="spinner"></div></div>`;
+  document.getElementById('m-media').classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+
+  const url = await carregarMediaAutenticada(id);
+  if (!url) {
+    c.innerHTML = `<p class="text-muted" style="padding:24px">Não foi possível carregar este conteúdo.</p>`;
+    return;
+  }
+
+  c.innerHTML = tipo === 'video'
+    ? `<video controls autoplay controlsList="nodownload" oncontextmenu="return false;" src="${url}"></video>`
+    : `<img src="${url}" alt="${esc(legenda)}" draggable="false" oncontextmenu="return false;">`;
+}
+
+function closeMedia() {
+  document.getElementById('m-media').classList.add('hidden');
+  document.getElementById('media-content').innerHTML = '';
+  document.body.style.overflow = '';
+}
+
+// ================================================================
+// CHECKOUT
+// ================================================================
+async function loadCheckout() {
+  if (!payInfo) {
+    try { payInfo = await api('GET', '/api/pagamento/info'); } catch(_) {}
+  }
+  if (payInfo) document.getElementById('pay-number').textContent = payInfo.numero || '—';
+  renderCkPlans();
+  clearMsg('ck-err'); clearMsg('ck-ok'); clearMsg('mg-err'); clearMsg('mg-ok');
+  const ativo = me && me.plano && me.assinaturaAte && new Date(me.assinaturaAte) > new Date();
+  document.getElementById('migration-box').classList.toggle('hidden', !ativo);
+  document.getElementById('pay-info-box').classList.toggle('hidden', !!ativo);
+}
+
+function renderCkPlans() {
+  const grid = document.getElementById('checkout-grid');
+  if (!grid) return;
+  const plist = [
+    { id:'basico', valor:99  },
+    { id:'medio',  valor:199 },
+    { id:'pro',    valor:399 },
+  ];
+  grid.innerHTML = plist.map(p => `
+    <div class="ck-plan ${selPlan===p.id?'selected':''}" id="ck-${p.id}" onclick="pickPlan('${p.id}')">
+      <div class="ck-plan-name">${planNome(p.id)}</div>
+      <div class="ck-plan-price">${p.valor}<span> MT</span></div>
+    </div>`).join('');
+}
+
+function pickPlan(id) {
+  selPlan = id;
+  document.querySelectorAll('#checkout-grid .ck-plan').forEach(e => e.classList.remove('selected'));
+  document.getElementById('ck-' + id)?.classList.add('selected');
+}
+
+async function doValidarPagamento() {
+  clearMsg('ck-err'); clearMsg('ck-ok');
+  if (!selPlan) return showErr('ck-err', 'Selecciona um plano.');
+  const sms = document.getElementById('sms-input').value.trim();
+  if (sms.length < 20) return showErr('ck-err', 'Cola a mensagem de transferência completa.');
+  const btn = document.getElementById('ck-btn');
+  btn.disabled = true;
+  try {
+    const r = await api('POST', '/api/pagamento/validar', { plano: selPlan, sms });
+    me = r.user;
+    showOk('ck-ok', r.mensagem || '✓ Acesso activado!');
+    renderNav();
+    toast('✓ ' + planNome(selPlan) + ' activado!', 's');
+    setTimeout(() => show('feed'), 2200);
+  } catch(e) { showErr('ck-err', e.message); }
+  finally { btn.disabled = false; }
+}
+
+async function doMigrar() {
+  clearMsg('mg-err'); clearMsg('mg-ok');
+  if (!selPlan) return showErr('mg-err', 'Selecciona um plano.');
+  const sms = document.getElementById('mg-sms-input').value.trim();
+  if (sms.length < 20) return showErr('mg-err', 'Cola o SMS completo.');
+  const btn = document.getElementById('mg-btn');
+  btn.disabled = true;
+  try {
+    const r = await api('POST', '/api/pagamento/migrar', { plano: selPlan, sms });
+    me = r.user;
+    showOk('mg-ok', r.mensagem || '✓ Plano actualizado!');
+    renderNav();
+    toast('✓ Plano migrado → ' + planNome(selPlan), 's');
+    setTimeout(() => show('feed'), 2200);
+  } catch(e) { showErr('mg-err', e.message); }
+  finally { btn.disabled = false; }
+}
+
+// ── Checkout Overlay ──
+async function openCheckoutOverlay(preselect) {
+  if (!payInfo) {
+    try { payInfo = await api('GET', '/api/pagamento/info'); } catch(_) {}
+  }
+  const numEl = document.getElementById('pay-number-ov');
+  if (numEl && payInfo) numEl.textContent = payInfo.numero || '—';
+
+  if (preselect) selPlan = preselect;
+  renderCkPlansOv();
+
+  const ativo = me && me.plano && me.assinaturaAte && new Date(me.assinaturaAte) > new Date();
+  document.getElementById('pay-info-box-ov')?.classList.toggle('hidden', !!ativo);
+  document.getElementById('migration-box-ov')?.classList.toggle('hidden', !ativo);
+  clearMsg('ck-err-ov'); clearMsg('ck-ok-ov');
+  clearMsg('mg-err-ov'); clearMsg('mg-ok-ov');
+  openM('m-checkout');
+}
+
+function renderCkPlansOv() {
+  const grid = document.getElementById('checkout-grid-ov');
+  if (!grid) return;
+  const plist = [
+    { id:'basico', valor:99  },
+    { id:'medio',  valor:199 },
+    { id:'pro',    valor:399 },
+  ];
+  grid.innerHTML = plist.map(p => `
+    <div class="ck-plan ${selPlan===p.id?'selected':''}" id="ck-ov-${p.id}" onclick="pickPlanOv('${p.id}')">
+      <div class="ck-plan-name">${planNome(p.id)}</div>
+      <div class="ck-plan-price">${p.valor}<span> MT</span></div>
+    </div>`).join('');
+}
+
+function pickPlanOv(id) {
+  selPlan = id;
+  document.querySelectorAll('#checkout-grid-ov .ck-plan').forEach(e => e.classList.remove('selected'));
+  document.getElementById('ck-ov-' + id)?.classList.add('selected');
+}
+
+async function doValidarPagamentoOv() {
+  clearMsg('ck-err-ov'); clearMsg('ck-ok-ov');
+  if (!selPlan) return showErr('ck-err-ov', 'Selecciona um plano.');
+  const sms = document.getElementById('sms-input-ov').value.trim();
+  if (sms.length < 20) return showErr('ck-err-ov', 'Cola o SMS completo.');
+  const btn = document.getElementById('ck-btn-ov');
+  btn.disabled = true;
+  try {
+    const r = await api('POST', '/api/pagamento/validar', { plano: selPlan, sms });
+    me = r.user;
+    showOk('ck-ok-ov', r.mensagem || '✓ Acesso activado!');
+    renderNav();
+    toast('✓ ' + planNome(selPlan) + ' activado!', 's');
+    setTimeout(() => { closeM('m-checkout'); show('feed'); }, 2200);
+  } catch(e) { showErr('ck-err-ov', e.message); }
+  finally { btn.disabled = false; }
+}
+
+async function doMigrarOv() {
+  clearMsg('mg-err-ov'); clearMsg('mg-ok-ov');
+  if (!selPlan) return showErr('mg-err-ov', 'Selecciona um plano.');
+  const sms = document.getElementById('mg-sms-input-ov').value.trim();
+  if (sms.length < 20) return showErr('mg-err-ov', 'Cola o SMS completo.');
+  const btn = document.getElementById('mg-btn-ov');
+  btn.disabled = true;
+  try {
+    const r = await api('POST', '/api/pagamento/migrar', { plano: selPlan, sms });
+    me = r.user;
+    showOk('mg-ok-ov', r.mensagem || '✓ Plano actualizado!');
+    renderNav(); toast('✓ Plano migrado → ' + planNome(selPlan), 's');
+    setTimeout(() => { closeM('m-checkout'); show('feed'); }, 2200);
+  } catch(e) { showErr('mg-err-ov', e.message); }
+  finally { btn.disabled = false; }
+}
+
+// ================================================================
+// ADMIN — NAVIGATION
+// ================================================================
+const ADMIN_TABS = ['dash','publicar','canal','users','pedidos','payments','settings'];
+
+function adminTab(tab, el) {
+  document.querySelectorAll('.a-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  ADMIN_TABS.forEach(id => {
+    document.getElementById('at-' + id)?.classList.toggle('hidden', id !== tab);
+  });
+  if (tab === 'dash')     loadAdminDash();
+  if (tab === 'canal')    loadChannel(currentChannel);
+  if (tab === 'users')    loadAdminUsers();
+  if (tab === 'payments') loadAdminPayments();
+  if (tab === 'settings') loadAdminSettings();
+}
+
+// ================================================================
+// ADMIN — UPLOAD
+// ================================================================
+let currentTipo = 'foto';
+
+function setTipo(tipo) {
+  currentTipo = tipo;
+  document.querySelectorAll('.tipo-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tb-' + tipo)?.classList.add('active');
+
+  const isText  = tipo === 'texto';
+  const isPhoto = tipo === 'foto';
+  document.getElementById('up-texto-wrap').classList.toggle('hidden', !isText);
+  document.getElementById('up-file-wrap').classList.toggle('hidden', isText);
+
+  if (!isText) {
+    const input = document.getElementById('up-file');
+    input.accept = isPhoto ? 'image/*' : 'video/*';
+    document.getElementById('up-file-hint').textContent = isPhoto ? 'Apenas imagens' : 'Apenas vídeos';
+    document.getElementById('img-preview').classList.add('hidden');
+  }
+}
+
+function onFileChange(inp) {
+  const file = inp.files[0];
+  const label = document.getElementById('fl-file');
+  if (file) { label.textContent = '✓ ' + file.name + ' (' + (file.size/1024/1024).toFixed(1) + ' MB)'; label.classList.remove('hidden'); }
+  else { label.classList.add('hidden'); }
+
+  const preview = document.getElementById('img-preview');
+  if (file && file.type.startsWith('image/')) {
+    const reader = new FileReader();
+    reader.onload = e => { preview.src = e.target.result; preview.classList.remove('hidden'); };
+    reader.readAsDataURL(file);
+  } else {
+    preview.classList.add('hidden');
+  }
+}
+
+async function doUpload() {
+  clearMsg('up-err');
+  const janela  = document.getElementById('up-janela').value;
+  const legenda = document.getElementById('up-legenda').value.trim();
+  const btn     = document.getElementById('up-btn');
+
+  if (currentTipo === 'texto') {
+    const texto = document.getElementById('up-texto').value.trim();
+    if (!texto) return showErr('up-err', 'O conteúdo do texto é obrigatório.');
+    btn.disabled = true; btn.textContent = 'A publicar...';
+    try {
+      await api('POST', '/api/admin/conteudo', { tipo: 'texto', janela, legenda, texto });
+      toast('Texto publicado!', 's');
+      document.getElementById('up-texto').value = '';
+      document.getElementById('up-legenda').value = '';
+    } catch(e) { showErr('up-err', e.message); }
+    finally { btn.disabled = false; btn.textContent = 'Publicar Conteúdo'; }
+    return;
+  }
+
+  const file = document.getElementById('up-file').files[0];
+  if (!file) return showErr('up-err', 'Selecciona um ficheiro.');
+
+  const fd = new FormData();
+  fd.append('janela', janela);
+  fd.append('legenda', legenda);
+  fd.append('ficheiro', file);
+
+  btn.disabled = true; btn.textContent = 'A enviar...';
+  document.getElementById('up-progress-wrap').classList.remove('hidden');
+
+  try {
+    await xhrUpload('/api/admin/conteudo', fd, pct => {
+      document.getElementById('up-progress-bar').style.width = pct + '%';
+    });
+    toast('Conteúdo publicado!', 's');
+    document.getElementById('up-file').value = '';
+    document.getElementById('up-legenda').value = '';
+    document.getElementById('fl-file').classList.add('hidden');
+    document.getElementById('img-preview').classList.add('hidden');
+  } catch(e) { showErr('up-err', e.message); }
+  finally {
+    btn.disabled = false; btn.textContent = 'Publicar Conteúdo';
+    document.getElementById('up-progress-wrap').classList.add('hidden');
+    document.getElementById('up-progress-bar').style.width = '0%';
+  }
+}
+
+// ================================================================
+// ADMIN — CANAIS
+// ================================================================
+function channelTab(janela, el) {
+  currentChannel = janela;
+  document.querySelectorAll('.ch-tab').forEach(b => {
+    b.className = 'ch-tab';
+  });
+  el.classList.add('active-' + janela);
+  loadChannel(janela);
+}
+
+async function loadChannel(janela) {
+  const el = document.getElementById('channel-list');
+  el.innerHTML = '<div class="loading-pg"><div class="spinner"></div></div>';
+  try {
+    const d = await api('GET', '/api/admin/conteudo?janela=' + janela);
+    contentCache.clear();
+    if (!d.conteudos.length) {
+      el.innerHTML = `<div class="empty-st"><h3>Canal vazio</h3><p>Publica o primeiro conteúdo neste canal.</p></div>`;
+      return;
+    }
+    d.conteudos.forEach(c => contentCache.set(c._id, c));
+    el.innerHTML = '<div class="c-admin-list">' + d.conteudos.map(c => renderAdminCard(c)).join('') + '</div>';
+  } catch(e) {
+    el.innerHTML = `<p class="text-muted" style="padding:20px">${esc(e.message)}</p>`;
+  }
+}
+
+function renderAdminCard(c) {
+  const icon = { foto:'🖼️', video:'🎥', texto:'✍️' }[c.tipo] || '📄';
+  const views = c.visualizacoes || 0;
+  const reacs = Object.values(c.reacoes || {}).reduce((a,b) => a+b, 0);
+  const thumb = c.tipo === 'foto'
+    ? `<img src="/api/conteudo/${c._id}/media" alt="" onerror="this.outerHTML='<span style=font-size:24px>${icon}</span>'">`
+    : `<span style="font-size:26px">${icon}</span>`;
+
+  const textPreview = c.tipo === 'texto' && c.texto
+    ? `<div class="c-admin-text-preview">${esc(c.texto.substring(0, 100))}${c.texto.length > 100 ? '…' : ''}</div>`
+    : '';
+
+  return `<div class="c-admin-card" id="ac-${c._id}">
+    <div class="c-admin-thumb">
+      ${thumb}
+      ${c.destacado ? '<span class="c-star">★</span>' : ''}
+    </div>
+    <div class="c-admin-body">
+      <div class="c-admin-legenda">${esc(c.legenda) || '<em style="color:var(--text3)">Sem legenda</em>'}</div>
+      ${textPreview}
+      <div class="c-admin-meta">
+        <span class="type-badge type-${c.tipo}">${c.tipo}</span>
+        <span>👁 ${views}</span>
+        <span>💬 ${reacs}</span>
+        ${c.tamanho ? `<span>${(c.tamanho/1024/1024).toFixed(1)} MB</span>` : ''}
+        <span>${new Date(c.criadoEm).toLocaleDateString('pt-MZ')}</span>
+      </div>
+    </div>
+    <div class="c-admin-actions">
+      <button class="btn btn-xs ${c.destacado?'btn-warn':'btn-secondary'}" title="${c.destacado?'Remover destaque':'Destacar'}"
+        onclick="toggleDestaque('${c._id}',${!c.destacado})">${c.destacado?'★':'☆'}</button>
+      <button class="btn btn-xs btn-secondary" onclick="openEditContent('${c._id}')" title="Editar">✏️</button>
+      <button class="btn btn-xs btn-danger" onclick="delContent('${c._id}')" title="Apagar">🗑️</button>
+    </div>
+  </div>`;
+}
+
+async function toggleDestaque(id, val) {
+  try {
+    await api('PATCH', '/api/admin/conteudo/' + id, { destacado: val });
+    toast(val ? '★ Conteúdo destacado' : 'Destaque removido', 's');
+    loadChannel(currentChannel);
+  } catch(e) { toast(e.message, 'e'); }
+}
+
+function openEditContent(id) {
+  const c = contentCache.get(id);
+  if (!c) return;
+  document.getElementById('ec-id').value = id;
+  document.getElementById('ec-legenda').value = c.legenda || '';
+  document.getElementById('ec-janela').value  = c.janela  || 'basico';
+  document.getElementById('ec-destacado').checked = !!c.destacado;
+
+  const textoWrap = document.getElementById('ec-texto-wrap');
+  if (c.tipo === 'texto') {
+    textoWrap.classList.remove('hidden');
+    document.getElementById('ec-texto').value = c.texto || '';
+  } else {
+    textoWrap.classList.add('hidden');
+  }
+  clearMsg('ec-err');
+  openM('m-edit-content');
+}
+
+async function saveContentEdit() {
+  const id       = document.getElementById('ec-id').value;
+  const legenda  = document.getElementById('ec-legenda').value.trim();
+  const janela   = document.getElementById('ec-janela').value;
+  const destacado= document.getElementById('ec-destacado').checked;
+  const texto    = document.getElementById('ec-texto').value.trim();
+  clearMsg('ec-err');
+  try {
+    await api('PATCH', '/api/admin/conteudo/' + id, { legenda, janela, destacado, texto: texto || undefined });
+    toast('Conteúdo actualizado!', 's');
+    closeM('m-edit-content');
+    loadChannel(currentChannel);
+  } catch(e) { showErr('ec-err', e.message); }
+}
+
+async function delContent(id) {
+  if (!confirm('Apagar este conteúdo permanentemente?')) return;
+  try {
+    await api('DELETE', '/api/admin/conteudo/' + id);
+    document.getElementById('ac-' + id)?.remove();
+    toast('Conteúdo apagado.', 's');
+  } catch(e) { toast(e.message, 'e'); }
+}
+
+// ================================================================
+// ADMIN — UTILIZADORES
+// ================================================================
+function scheduleLoadUsers() {
+  clearTimeout(usersDebounceTimer);
+  usersDebounceTimer = setTimeout(() => loadAdminUsers(), 400);
+}
+
+async function loadAdminUsers() {
+  const el = document.getElementById('admin-ulist');
+  el.innerHTML = '<div class="loading-pg"><div class="spinner"></div></div>';
+
+  const q      = document.getElementById('us-search')?.value.trim() || '';
+  const plano  = document.getElementById('us-plano')?.value  || '';
+  const status = document.getElementById('us-status')?.value || '';
+
+  let url = '/api/admin/users?';
+  if (q)      url += 'q=' + encodeURIComponent(q) + '&';
+  if (plano)  url += 'plano=' + plano + '&';
+  if (status) url += 'status=' + status + '&';
+
+  try {
+    const d = await api('GET', url);
+    userCache.clear();
+    if (!d.users.length) {
+      el.innerHTML = `<div class="empty-st"><h3>Nenhum utilizador encontrado</h3></div>`;
+      return;
+    }
+    d.users.forEach(u => userCache.set(u._id, u));
+
+    el.innerHTML = `<div style="overflow-x:auto"><table class="tbl">
+      <thead><tr>
+        <th>Nome / Email</th>
+        <th>Telefone</th>
+        <th>Plano</th>
+        <th>Registo</th>
+        <th>Validade</th>
+        <th>Estado</th>
+        <th>Ações</th>
+      </tr></thead>
+      <tbody>${d.users.map(u => {
+        const agora = new Date();
+        const ate   = u.assinaturaAte ? new Date(u.assinaturaAte) : null;
+        const ativo = u.plano && ate && ate > agora;
+        const estado = u.suspenso ? 'suspenso' : (ativo ? 'ativo' : 'expirado');
+        const estadoBadge = { ativo:'badge-ativo', expirado:'badge-expirado', suspenso:'badge-suspenso' }[estado];
+        const estadoLabel = { ativo:'Ativo', expirado:'Expirado', suspenso:'Suspenso' }[estado];
+        return `<tr id="ur-${u._id}">
+          <td>
+            <div style="font-weight:600;font-size:13px">${esc(u.nome)}</div>
+            <div style="color:var(--text3);font-size:11px">${esc(u.email)}</div>
+          </td>
+          <td style="color:var(--text2);font-size:12px">${esc(u.telefoneRem || '—')}</td>
+          <td>${u.plano ? `<span class="badge badge-${u.plano}">${planNome(u.plano)}</span>` : '<span style="color:var(--text3)">—</span>'}</td>
+          <td style="color:var(--text2);font-size:12px">${u.criadoEm ? new Date(u.criadoEm).toLocaleDateString('pt-MZ') : '—'}</td>
+          <td style="color:${ativo?'var(--green)':'var(--text3)'};font-size:12px">${ate ? ate.toLocaleDateString('pt-MZ') : '—'}</td>
+          <td><span class="badge ${estadoBadge}">${estadoLabel}</span></td>
+          <td>
+            <div class="act-btns">
+              <button class="btn btn-xs btn-secondary" onclick="openAlterarPlano('${u._id}')" title="Alterar plano">🔄</button>
+              <button class="btn btn-xs btn-secondary" onclick="openResetPwd('${u._id}')" title="Redefinir password">🔑</button>
+              <button class="btn btn-xs ${u.suspenso?'btn-success':'btn-warn'}" onclick="suspenderUser('${u._id}')" title="${u.suspenso?'Reativar':'Suspender'}">
+                ${u.suspenso?'✅':'🚫'}
+              </button>
+              <button class="btn btn-xs btn-danger" onclick="removerUser('${u._id}')" title="Remover">🗑️</button>
+            </div>
+          </td>
+        </tr>`;
+      }).join('')}</tbody></table></div>`;
+  } catch(e) { el.innerHTML = `<p class="text-muted" style="padding:20px">${esc(e.message)}</p>`; }
+}
+
+function openAlterarPlano(id) {
+  const u = userCache.get(id);
+  if (!u) return;
+  document.getElementById('cp-uid').value = id;
+  document.getElementById('cp-user-info').innerHTML = `${esc(u.nome)} — <strong>${esc(u.email)}</strong>`;
+  document.getElementById('cp-plano').value = u.plano || '';
+  document.getElementById('cp-dias').value = '7';
+  clearMsg('cp-err');
+  openM('m-change-plan');
+}
+
+async function saveAlterarPlano() {
+  const id    = document.getElementById('cp-uid').value;
+  const plano = document.getElementById('cp-plano').value;
+  const dias  = parseInt(document.getElementById('cp-dias').value) || 7;
+  clearMsg('cp-err');
+  try {
+    await api('PATCH', '/api/admin/users/' + id + '/plano', { plano: plano || null, dias });
+    toast('Plano alterado com sucesso.', 's');
+    closeM('m-change-plan');
+    loadAdminUsers();
+  } catch(e) { showErr('cp-err', e.message); }
+}
+
+function openResetPwd(id) {
+  const u = userCache.get(id);
+  if (!u) return;
+  document.getElementById('rp-uid').value = id;
+  document.getElementById('rp-user-info').innerHTML = `${esc(u.nome)} — <strong>${esc(u.email)}</strong>`;
+  document.getElementById('rp-nova').value = '';
+  clearMsg('rp-err'); clearMsg('rp-result');
+  openM('m-reset-pwd');
+}
+
+async function saveResetPwd() {
+  const id   = document.getElementById('rp-uid').value;
+  const nova = document.getElementById('rp-nova').value.trim();
+  clearMsg('rp-err'); clearMsg('rp-result');
+  try {
+    const r = await api('POST', '/api/admin/users/' + id + '/reset-password', { novaPassword: nova || undefined });
+    if (r.gerada) {
+      showOk('rp-result', `✓ Password gerada automaticamente: <strong>${r.novaPassword}</strong><br><small>Copia e partilha com o utilizador de forma segura.</small>`);
+    } else {
+      showOk('rp-result', '✓ Password actualizada com sucesso.');
+    }
+    toast('Password redefinida.', 's');
+  } catch(e) { showErr('rp-err', e.message); }
+}
+
+async function suspenderUser(id) {
+  const u = userCache.get(id);
+  const acao = u?.suspenso ? 'reativar' : 'suspender';
+  if (!confirm(`${acao === 'suspender' ? 'Suspender' : 'Reativar'} o utilizador ${u?.nome}?`)) return;
+  try {
+    const r = await api('PATCH', '/api/admin/users/' + id + '/suspender');
+    toast(r.suspenso ? 'Utilizador suspenso.' : 'Utilizador reativado.', 's');
+    loadAdminUsers();
+  } catch(e) { toast(e.message, 'e'); }
+}
+
+async function removerUser(id) {
+  const u = userCache.get(id);
+  if (!confirm(`Remover permanentemente o utilizador ${u?.nome}? Esta acção é irreversível.`)) return;
+  try {
+    await api('DELETE', '/api/admin/users/' + id);
+    document.getElementById('ur-' + id)?.remove();
+    toast('Utilizador removido.', 's');
+  } catch(e) { toast(e.message, 'e'); }
+}
+
+// ================================================================
+// ADMIN — DASHBOARD
+// ================================================================
+async function loadAdminDash() {
+  const el = document.getElementById('admin-dash');
+  if (!el) return;
+  el.innerHTML = '<div class="loading-pg"><div class="spinner"></div></div>';
+  try {
+    const d = await api('GET', '/api/admin/dashboard');
+
+    // Build maps
+    const ativosMap = {};
+    (d.ativosAgg || []).forEach(a => { ativosMap[a._id] = a.count; });
+    const totalAtivos = Object.values(ativosMap).reduce((a,b) => a+b, 0);
+
+    const expMap = {};
+    (d.expiradosAgg || []).forEach(a => { expMap[a._id] = a.count; });
+    const totalExp = Object.values(expMap).reduce((a,b) => a+b, 0);
+
+    const totalContent = (d.conteudos || []).reduce((a,b) => a+b.count, 0);
+
+    const recMap = {};
+    (d.receitaAgg || []).forEach(r => { recMap[r._id] = { total: r.total, count: r.count }; });
+
+    el.innerHTML = `
+      <div class="stat-grid">
+        ${statCard('Total Utilizadores', d.totalUsers || 0, 'var(--text)')}
+        ${statCard('Plano Básico', ativosMap['basico'] || 0, '#93c5fd')}
+        ${statCard('Plano Médio', ativosMap['medio'] || 0, '#d8b4fe')}
+        ${statCard('Plano Pro', ativosMap['pro'] || 0, '#fca5a5')}
+        ${statCard('Assinaturas Ativas', totalAtivos, 'var(--green)', `${totalExp} expiradas`)}
+        ${statCard('Suspensos', d.totalSuspensos || 0, 'var(--yellow)')}
+        ${statCard('Total Conteúdos', totalContent, 'var(--text)')}
+        ${statCard('Receita Total', (d.receitaTotal || 0).toLocaleString('pt-MZ') + ' MT', 'var(--green)')}
+        ${statCard('Básico Receita', ((recMap['basico']?.total)||0).toLocaleString('pt-MZ') + ' MT', '#93c5fd', (recMap['basico']?.count||0) + ' pagamentos')}
+        ${statCard('Médio Receita', ((recMap['medio']?.total)||0).toLocaleString('pt-MZ') + ' MT', '#d8b4fe', (recMap['medio']?.count||0) + ' pagamentos')}
+        ${statCard('Pro Receita', ((recMap['pro']?.total)||0).toLocaleString('pt-MZ') + ' MT', '#fca5a5', (recMap['pro']?.count||0) + ' pagamentos')}
+      </div>
+      <h3 class="mb-2">Últimos Pagamentos</h3>
+      <div style="overflow-x:auto"><table class="tbl">
+        <thead><tr>
+          <th>Utilizador</th><th>Plano</th><th>Valor</th><th>TX ID</th><th>Data</th>
+        </tr></thead>
+        <tbody>${(d.pagamentos||[]).map(p => `<tr>
+          <td>
+            <div style="font-size:13px;font-weight:600">${esc(p.utilizador?.nome || '—')}</div>
+            <div style="color:var(--text3);font-size:11px">${esc(p.utilizador?.email || '')}</div>
+          </td>
+          <td><span class="badge badge-${p.plano}">${planNome(p.plano)}</span></td>
+          <td style="color:var(--green);font-weight:700">${p.valor} MT</td>
+          <td style="color:var(--text3);font-size:11px">${esc(p.txId)}</td>
+          <td style="color:var(--text2);font-size:12px">${new Date(p.criadoEm).toLocaleDateString('pt-MZ')}</td>
+        </tr>`).join('')}</tbody>
+      </table></div>`;
+  } catch(e) {
+    el.innerHTML = `<p class="text-muted" style="padding:20px">${esc(e.message)}</p>`;
+  }
+}
+
+function statCard(label, value, color, sub) {
+  return `<div class="stat-card">
+    <div class="stat-label">${label}</div>
+    <div class="stat-val" style="color:${color||'var(--text)'}">${value}</div>
+    ${sub ? `<div class="stat-sub">${sub}</div>` : ''}
+  </div>`;
+}
+
+// ================================================================
+// ADMIN — PAGAMENTOS
+// ================================================================
+async function loadAdminPayments(page) {
+  const el = document.getElementById('admin-payments');
+  if (!el) return;
+  el.innerHTML = '<div class="loading-pg"><div class="spinner"></div></div>';
+  try {
+    const d = await api('GET', '/api/admin/pagamentos?page=' + (page || 1));
+
+    const recMap = {};
+    (d.porPlano || []).forEach(r => { recMap[r._id] = { total: r.total, count: r.count }; });
+
+    el.innerHTML = `
+      <div class="pay-summary-grid">
+        ${statCard('Receita Total', (d.receitaTotal || 0).toLocaleString('pt-MZ') + ' MT', 'var(--green)', d.total + ' pagamentos')}
+        ${statCard('Básico', ((recMap['basico']?.total)||0).toLocaleString('pt-MZ') + ' MT', '#93c5fd', (recMap['basico']?.count||0) + ' pagamentos')}
+        ${statCard('Médio', ((recMap['medio']?.total)||0).toLocaleString('pt-MZ') + ' MT', '#d8b4fe', (recMap['medio']?.count||0) + ' pagamentos')}
+        ${statCard('Pro', ((recMap['pro']?.total)||0).toLocaleString('pt-MZ') + ' MT', '#fca5a5', (recMap['pro']?.count||0) + ' pagamentos')}
+      </div>
+      <div style="overflow-x:auto"><table class="tbl">
+        <thead><tr>
+          <th>Utilizador</th><th>Plano</th><th>Valor</th><th>TX ID</th><th>Telefone</th><th>Data</th>
+        </tr></thead>
+        <tbody>${(d.pagamentos||[]).map(p => `<tr>
+          <td>
+            <div style="font-size:13px;font-weight:600">${esc(p.utilizador?.nome || '—')}</div>
+            <div style="color:var(--text3);font-size:11px">${esc(p.utilizador?.email || '')}</div>
+          </td>
+          <td><span class="badge badge-${p.plano}">${planNome(p.plano)}</span></td>
+          <td style="color:var(--green);font-weight:700">${p.valor} MT</td>
+          <td style="color:var(--text3);font-size:11px;max-width:120px;overflow:hidden;text-overflow:ellipsis">${esc(p.txId)}</td>
+          <td style="color:var(--text2);font-size:12px">${esc(p.telefoneRem||'—')}</td>
+          <td style="color:var(--text2);font-size:12px">${new Date(p.criadoEm).toLocaleDateString('pt-MZ')}</td>
+        </tr>`).join('')}</tbody>
+      </table></div>
+      ${d.pages > 1 ? `<div style="display:flex;gap:8px;margin-top:16px;justify-content:center">
+        ${Array.from({length:d.pages},(_,i)=>i+1).map(p =>
+          `<button class="btn btn-sm ${p===(page||1)?'btn-primary':'btn-secondary'}" onclick="loadAdminPayments(${p})">${p}</button>`
+        ).join('')}
+      </div>` : ''}`;
+  } catch(e) {
+    el.innerHTML = `<p class="text-muted" style="padding:20px">${esc(e.message)}</p>`;
+  }
+}
+
+// ================================================================
+// ADMIN — PEDIDOS DE SENHA
+// ================================================================
+async function loadAdminPedidosSenha() {
+  const el = document.getElementById('admin-pedidos');
+  if (!el) return;
+  el.innerHTML = '<div class="loading-pg"><div class="spinner"></div></div>';
+  const status = document.getElementById('ps-status')?.value || '';
+  try {
+    const d = await api('GET', '/api/admin/pedidos-senha' + (status ? '?status=' + status : ''));
+    if (!d.pedidos.length) {
+      el.innerHTML = `<div class="empty-st"><h3>Sem pedidos de senha</h3></div>`;
+      return;
+    }
+    el.innerHTML = `<div style="overflow-x:auto"><table class="tbl">
+      <thead><tr>
+        <th>Utilizador</th><th>Canal</th><th>Contacto</th><th>Pedido em</th><th>Estado</th><th>Ações</th>
+      </tr></thead>
+      <tbody>${d.pedidos.map(p => `<tr id="pr-${p._id}">
+        <td>
+          <div style="font-weight:600;font-size:13px">${esc(p.utilizador?.nome || '—')}</div>
+          <div style="color:var(--text3);font-size:11px">${esc(p.utilizador?.email || '')}</div>
+        </td>
+        <td style="font-size:12px">${p.canal === 'telefone' ? '📱 Número' : '✉️ Email'}</td>
+        <td style="font-weight:600;font-size:13px">${esc(p.contacto)}</td>
+        <td style="color:var(--text2);font-size:12px">${new Date(p.criadoEm).toLocaleString('pt-MZ')}</td>
+        <td><span class="badge ${p.status==='pendente'?'badge-suspenso':'badge-ativo'}">${p.status==='pendente'?'Pendente':'Enviado'}</span></td>
+        <td>
+          ${p.status === 'pendente'
+            ? `<button class="btn btn-xs btn-primary" onclick="resolverPedidoSenha('${p._id}')">Marcar como enviado</button>`
+            : `<span style="color:var(--text3);font-size:11px">${p.resolvidoEm ? new Date(p.resolvidoEm).toLocaleDateString('pt-MZ') : ''}</span>`}
+        </td>
+      </tr>`).join('')}</tbody></table></div>`;
+  } catch(e) {
+    el.innerHTML = `<p class="text-muted" style="padding:20px">${esc(e.message)}</p>`;
+  }
+}
+
+async function resolverPedidoSenha(id) {
+  try {
+    await api('PATCH', '/api/admin/pedidos-senha/' + id + '/resolver');
+    toast('Pedido marcado como enviado.', 's');
+    loadAdminPedidosSenha();
+  } catch(e) { toast(e.message, 'e'); }
+}
+
+// ================================================================
+// ADMIN — CONFIGURAÇÕES
+// ================================================================
+async function loadAdminSettings() {
+  const el = document.getElementById('admin-settings');
+  if (!el) return;
+  el.innerHTML = '<div class="loading-pg"><div class="spinner"></div></div>';
+  try {
+    const d = await api('GET', '/api/admin/settings');
+    const s = d.settings || {};
+    el.innerHTML = `
+      <div class="settings-section">
+        <h3>Pagamentos</h3>
+        <div class="modal-form">
+          <div class="form-group">
+            <label class="form-label">Número de recebimento (M-Pesa / e-Mola)</label>
+            <input type="text" id="s-numero" class="form-control" value="${esc(s.pagamento_numero||'')}" placeholder="Ex: 871234567">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Dias de assinatura por pagamento</label>
+            <input type="number" id="s-dias" class="form-control" value="${s.dias_assinatura||7}" min="1" max="365">
+          </div>
+        </div>
+      </div>
+      <div class="settings-section">
+        <h3>Preços dos Planos (em MT)</h3>
+        <div class="form-row" style="margin-bottom:14px">
+          <div class="form-group">
+            <label class="form-label">Plano Básico (MT)</label>
+            <input type="number" id="s-basico" class="form-control" value="${s.preco_basico||99}" min="1">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Plano Médio (MT)</label>
+            <input type="number" id="s-medio" class="form-control" value="${s.preco_medio||199}" min="1">
+          </div>
+        </div>
+        <div class="form-group" style="max-width:50%">
+          <label class="form-label">Plano Pro (MT)</label>
+          <input type="number" id="s-pro" class="form-control" value="${s.preco_pro||399}" min="1">
+        </div>
+      </div>
+      <div id="s-msg" class="hidden"></div>
+      <button class="btn btn-primary btn-lg" onclick="saveSettings()">Guardar Configurações</button>`;
+  } catch(e) {
+    el.innerHTML = `<p class="text-muted" style="padding:20px">${esc(e.message)}</p>`;
+  }
+}
+
+async function saveSettings() {
+  clearMsg('s-msg');
+  const body = {
+    pagamento_numero: document.getElementById('s-numero')?.value.trim(),
+    dias_assinatura:  parseInt(document.getElementById('s-dias')?.value) || 7,
+    preco_basico:     parseInt(document.getElementById('s-basico')?.value) || 99,
+    preco_medio:      parseInt(document.getElementById('s-medio')?.value)  || 199,
+    preco_pro:        parseInt(document.getElementById('s-pro')?.value)    || 399,
+  };
+  try {
+    await api('PATCH', '/api/admin/settings', body);
+    payInfo = null; // force refresh next time
+    showOk('s-msg', '✓ Configurações guardadas com sucesso!');
+    toast('Configurações guardadas.', 's');
+  } catch(e) { showErr('s-msg', e.message); }
+}
+
+// ================================================================
+// HELPERS
+// ================================================================
+function esc(s) {
+  if (!s) return '';
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function toast(msg, type) {
+  const c = document.getElementById('toasts');
+  const e = document.createElement('div');
+  e.className = 'toast toast-' + (type || 'i');
+  e.textContent = msg;
+  c.appendChild(e);
+  setTimeout(() => e.remove(), 4500);
+}
+
+// ================================================================
+// START
+// ================================================================
+// Init upload tipo
+setTipo('foto');
+boot();
+</script>
+</body>
+</html>
+Done
